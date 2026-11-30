@@ -606,6 +606,7 @@ td.num{white-space:nowrap}
   </main>
 </div>
 
+<div style="text-align:center;font-size:.7rem;color:#8a948f;padding:10px">App-Version 5 · 30.11.2026</div>
 <script>
 /* ================= DATEN (aus den Broschüren) ================= */
 const TYPES = [ // Reihenfolge: Bereichsgrenzen vom Rechenschieber (mmWS bei 400 m³/m²/h)
@@ -773,7 +774,9 @@ $('#zug').addEventListener('input',fric); fric();
 
 /* Offline-Fähigkeit (nur bei Auslieferung über http/https) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  let _reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!_reloaded){ _reloaded=true; location.reload(); } });
 }
 </script>
 </body>
