@@ -1,5 +1,5 @@
 // Offline-Cache: Dateien einzeln cachen, fehlende Dateien werden übersprungen.
-const CACHE = 'ms-app-v3';
+const CACHE = 'ms-app-v4';
 const FILES = ['./','./index.html','./manifest.webmanifest','./icon.svg',
   './docs/Fluitex.pdf','./docs/Wellpappe.pdf','./docs/V-PER.pdf'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c =>

@@ -61,6 +61,24 @@ button,select,input{font:inherit}
 .subnav .wrap{display:flex;gap:4px;min-height:44px;align-items:center}
 .subnav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .subnav a:hover{color:var(--green);background:var(--green-lt)}
+
+/* ---------- Unterleiste: einzeilig, seitlich wischbar ---------- */
+.subnav{position:relative;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.subnav .wrap{flex-wrap:nowrap!important;width:max-content;min-width:100%;min-height:40px!important;gap:2px}
+.subnav a{flex:0 0 auto;padding:6px 12px;border-radius:999px}
+.subnav a.on{background:var(--green);color:#fff}
+.subwrap{position:relative}
+.subwrap::after{content:"";position:absolute;top:1px;right:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)}
+@media (max-width:640px){
+  .topbar .wrap{min-height:50px;gap:8px;flex-wrap:nowrap;padding:0 12px}
+  .topbar .brand .bname,.home .hl{display:none}
+  .topbar .brand svg{width:30px;height:30px}
+  .home{padding:6px 4px;font-size:1rem}
+  .tabs{padding:3px;gap:3px}
+  .tab{padding:7px 12px;font-size:.85rem}
+  .subnav .wrap{padding:0 12px;min-height:38px!important}
+  .subnav a{font-size:.82rem;padding:5px 10px}
+}
 .panel{display:none}
 .panel.active{display:block}
 
@@ -209,20 +227,20 @@ td.num{white-space:nowrap}
     <div class="wrap">
       <div class="brand">
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#00843d"/><path d="M10 10l20 20M30 10L10 30" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
-        Mühlen Sohn
+        <span class="bname">Mühlen Sohn</span>
       </div>
-      <button class="home" id="homeBtn" title="Zur Branchenauswahl">⟵ Auswahl</button>
+      <button class="home" id="homeBtn" title="Zur Branchenauswahl">⟵ <span class="hl">Auswahl</span></button>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-tab="fluitex" aria-selected="false">FLUITEX®</button>
         <button class="tab" role="tab" data-tab="wellpappe" aria-selected="false">Wellpappengurte</button>
       </div>
     </div>
-    <nav class="subnav" id="subnav-fluitex" hidden><div class="wrap">
+    <div class="subwrap" id="sw-fluitex" hidden><nav class="subnav" id="subnav-fluitex"><div class="wrap">
       <a href="#f-ueberblick">Überblick</a><a href="#f-rechner">Luftdurchlässigkeitsrechner</a><a href="#f-produkte">Produktpalette</a><a href="#f-technik">Technische Daten</a><a href="#f-vorteile">Vorteile</a><a href="#f-tests">Testergebnisse</a><a href="#f-kontakt">Broschüre &amp; Kontakt</a>
-    </div></nav>
-    <nav class="subnav" id="subnav-wellpappe" hidden><div class="wrap">
+    </div></nav></div>
+    <div class="subwrap" id="sw-wellpappe" hidden><nav class="subnav" id="subnav-wellpappe"><div class="wrap">
       <a href="#w-ueberblick">Überblick</a><a href="#w-vper">V-PER (neu)</a><a href="#w-produkte">Produktpalette</a><a href="#w-technik">Technische Daten</a><a href="#w-zubehoer">Zubehör</a><a href="#w-studien">Studien</a><a href="#w-reibung">Reibung &amp; Belastung</a><a href="#w-kontakt">Service &amp; Kontakt</a>
-    </div></nav>
+    </div></nav></div>
   </div>
 
   <!-- ================= FLUITEX ================= -->
@@ -637,7 +655,7 @@ function show(tab){
   $('#start').style.display='none'; $('#app').style.display='block';
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===tab));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+tab));
-  $('#subnav-fluitex').hidden = tab!=='fluitex'; $('#subnav-wellpappe').hidden = tab!=='wellpappe';
+  $('#sw-fluitex').hidden = tab!=='fluitex'; $('#sw-wellpappe').hidden = tab!=='wellpappe';
   try{ localStorage.setItem('ms-last', tab); }catch(e){}
   if(location.hash.slice(1)!==tab) history.replaceState(null,'','#'+tab);
   window.scrollTo(0,0);
@@ -653,6 +671,20 @@ document.querySelectorAll('.subnav a').forEach(a=>a.addEventListener('click',e=>
 }));
 if(location.hash==='#fluitex'||location.hash==='#wellpappe') show(location.hash.slice(1));
 
+
+/* Aktiven Abschnitt in der Unterleiste hervorheben */
+function markActive(){
+  const nav=document.querySelector('.subwrap:not([hidden]) .subnav'); if(!nav) return;
+  const off=document.querySelector('.topbar').offsetHeight+20; let cur=null;
+  nav.querySelectorAll('a').forEach(a=>{const el=document.querySelector(a.getAttribute('href')); if(el && el.getBoundingClientRect().top-off<=0) cur=a;});
+  if(!cur) cur=nav.querySelector('a');
+  if(!cur.classList.contains('on')){
+    nav.querySelectorAll('a.on').forEach(a=>a.classList.remove('on')); cur.classList.add('on');
+    nav.scrollTo({left:cur.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'});
+  }
+}
+let _t; window.addEventListener('scroll',()=>{clearTimeout(_t);_t=setTimeout(markActive,60);},{passive:true});
+document.querySelectorAll('.tab,[data-open]').forEach(b=>b.addEventListener('click',()=>setTimeout(markActive,50)));
 /* ================= FLUITEX: Karten & Tabelle ================= */
 $('#prodCards').innerHTML = TYPES.map(t=>`
   <div class="card prod">
