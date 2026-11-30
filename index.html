@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mühlen Sohn Produktberater</title>
+<meta name="theme-color" content="#00843d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --green:#00843d; --green-dk:#00612d; --green-lt:#e6f3eb;
+  --ink:#1d2321; --muted:#5d6763; --line:#dfe4e1; --bg:#f5f7f6; --card:#fff;
+  --e150:#d8d3b8; --e350:#1fa25a; --e800:#1d1d1d; --e1200:#e4434b; --e1600:#3f6fd1;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;text-transform:uppercase}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0 0 1em}
+button,select,input{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ---------- Startbildschirm ---------- */
+#start{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(135deg,var(--green) 0%,var(--green-dk) 100%);color:#fff}
+#start header{padding:28px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.brand svg{width:34px;height:34px}
+.brand small{display:block;font-weight:500;letter-spacing:.12em;opacity:.8;font-size:.7rem}
+#start .intro{padding:24px 0 8px}
+#start .intro p{opacity:.9;max-width:640px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding:16px 0 48px}
+.choice{all:unset;cursor:pointer;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .15s}
+.choice:hover,.choice:focus-visible{transform:translateY(-3px)}
+.choice:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.choice img{height:220px;width:100%;object-fit:cover}
+.choice .txt{padding:18px 20px 22px}
+.choice .txt h2{color:var(--green);margin-bottom:.3em}
+.choice .txt p{color:var(--muted);margin:0}
+.choice .go{margin-top:14px;font-weight:700;color:var(--green)}
+
+/* ---------- App-Kopf & Reiter ---------- */
+#app{display:none;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.topbar .brand{color:var(--green);font-size:.95rem}
+.tabs{display:flex;gap:6px;margin-left:auto;background:var(--bg);padding:4px;border-radius:12px}
+.tab{all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;font-weight:700;font-size:.92rem;color:var(--muted);white-space:nowrap}
+.tab[aria-selected=true]{background:var(--green);color:#fff}
+.tab:focus-visible{outline:2px solid var(--green)}
+.home{all:unset;cursor:pointer;color:var(--muted);font-size:.85rem;padding:6px 8px;border-radius:8px}
+.home:hover{color:var(--green)}
+.subnav{border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav .wrap{display:flex;gap:4px;min-height:44px;align-items:center}
+.subnav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.subnav a:hover{color:var(--green);background:var(--green-lt)}
+.panel{display:none}
+.panel.active{display:block}
+
+/* ---------- Inhalte ---------- */
+.hero{position:relative;background:#111;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;padding:72px 16px 56px}
+.hero .kicker{display:inline-block;background:var(--green);padding:4px 10px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.hero p{max-width:620px;font-size:1.08rem;opacity:.95}
+section.block{padding:48px 0}
+section.block.alt{background:#fff}
+.eyebrow{color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;margin-bottom:6px}
+.lead{font-size:1.05rem;color:var(--muted);max-width:820px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{color:var(--green)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{position:relative;padding:5px 0 5px 26px}
+ul.check li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--green-lt);color:var(--green-dk);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600}
+.photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:2rem;color:var(--green);line-height:1}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* Tabellen */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:720px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--green);color:#fff;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+tr.group td{background:#eef1ef;font-weight:700;color:var(--ink)}
+td.num{white-space:nowrap}
+.foot{font-size:.78rem;color:var(--muted);margin-top:10px}
+
+/* Kennfaden */
+.thread{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.thread i{display:inline-block;width:26px;height:8px;border-radius:4px;border:1px solid rgba(0,0,0,.15)}
+
+/* Produktkarten */
+.prod{display:flex;flex-direction:column;gap:6px}
+.prod .tag{align-self:flex-start;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--green-lt);color:var(--green-dk)}
+.prod .meta{color:var(--muted);font-size:.9rem}
+.prod h4{margin:.6em 0 .2em;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* ---------- Rechner ---------- */
+.calc{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:24px;align-items:start}
+@media (max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc>*{min-width:0}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.inrow{display:flex;gap:8px}
+.inrow input{flex:1;min-width:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1.15rem;font-weight:700;background:#fff;color:var(--ink)}
+.inrow select{padding:12px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:48%}
+.inrow input:focus,.inrow select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,132,61,.15)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.presets button{all:unset;cursor:pointer;font-size:.78rem;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.presets button:hover{border-color:var(--green);color:var(--green)}
+.result{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.result .head{padding:22px 22px 18px;color:#fff;background:var(--green);transition:background .25s}
+.result .head .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85;font-weight:700}
+.result .head .type{font-size:clamp(2rem,5vw,3rem);font-weight:900;line-height:1.05;margin:4px 0}
+.result .head .sub{opacity:.92}
+.result .body{padding:20px 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kpi span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.kpi b{font-size:1.2rem}
+.scale{margin:6px 0 22px}
+.scale svg{width:100%;height:auto;overflow:visible}
+.warn{background:#fff4e5;border:1px solid #f3c98b;color:#7a4b00;border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:14px}
+.cmp td,.cmp th{padding:8px 10px}
+.cmp table{min-width:520px}
+.cmp tr.hit td{background:var(--green-lt);font-weight:700}
+.empty{padding:40px 22px;text-align:center;color:var(--muted)}
+
+.vper{background:linear-gradient(160deg,#0b2a19 0%,#00612d 100%);color:#fff}
+.vper h2,.vper h3{color:#fff}
+.vper .photo{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vper .vcard{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+.vper .vcard h3{color:#7fd6a3;text-transform:uppercase;letter-spacing:.06em}
+.vper .btn{background:#fff;color:var(--green-dk)}
+.vper .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.newtag{display:inline-block;background:#7fd6a3;color:#0b2a19;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;border:0;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.contact{background:var(--green);color:#fff}
+.contact a{color:#fff}
+.contact .wrap{padding:36px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.contact h3{color:#fff}
+.emerg{font-size:1.4rem;font-weight:800}
+
+/* Reibungsrechner */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:200px 1fr 70px;gap:10px;align-items:center;font-size:.9rem}
+@media (max-width:560px){.bar{grid-template-columns:1fr 60px}.bar .bn{grid-column:1/-1}}
+.bar .tr{background:var(--bg);border-radius:6px;height:22px;overflow:hidden}
+.bar .fl{height:100%;border-radius:6px}
+
+@media print{.topbar,.subnav,#start{display:none!important}#app{display:block!important}.panel{display:block!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ STARTBILDSCHIRM ============ -->
+<div id="start">
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><path d="M10 10l20 20M30 10L10 30" stroke="#00843d" stroke-width="5" stroke-linecap="round"/></svg>
+        <div>Mühlen Sohn<small>GmbH &amp; Co. KG · since 1880</small></div>
+      </div>
+    </header>
+    <div class="intro">
+      <h1>Produktberater</h1>
+      <p>Bitte wählen Sie die Branche, für die Sie die Präsentation öffnen möchten. Zwischen beiden Bereichen können Sie jederzeit über die Reiter oben wechseln.</p>
+    </div>
+    <div class="choices">
+      <button class="choice" data-open="fluitex">
+        <img src="img/fluitex-cover.jpg" alt="Rolle FLUITEX Fluidisiergewebe">
+        <div class="txt">
+          <h2>FLUITEX®</h2>
+          <p>Fluidisiergewebe für Transport und Lagerung pulverförmiger Schüttgüter – inkl. Luftdurchlässigkeitsrechner.</p>
+          <div class="go">Öffnen →</div>
+        </div>
+      </button>
+      <button class="choice" data-open="wellpappe">
+        <img src="img/wellpappe-cover.jpg" alt="Gewebter Wellpappengurt">
+        <div class="txt">
+          <h2>Wellpappengurte</h2>
+          <p>Individuelle Lösungen für die Heiz- und Zugpartie von Wellpappenanlagen.</p>
+          <div class="go">Öffnen →</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#00843d"/><path d="M10 10l20 20M30 10L10 30" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        Mühlen Sohn
+      </div>
+      <button class="home" id="homeBtn" title="Zur Branchenauswahl">⟵ Auswahl</button>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="fluitex" aria-selected="false">FLUITEX®</button>
+        <button class="tab" role="tab" data-tab="wellpappe" aria-selected="false">Wellpappengurte</button>
+      </div>
+    </div>
+    <nav class="subnav" id="subnav-fluitex" hidden><div class="wrap">
+      <a href="#f-ueberblick">Überblick</a><a href="#f-rechner">Luftdurchlässigkeitsrechner</a><a href="#f-produkte">Produktpalette</a><a href="#f-technik">Technische Daten</a><a href="#f-vorteile">Vorteile</a><a href="#f-tests">Testergebnisse</a><a href="#f-kontakt">Broschüre &amp; Kontakt</a>
+    </div></nav>
+    <nav class="subnav" id="subnav-wellpappe" hidden><div class="wrap">
+      <a href="#w-ueberblick">Überblick</a><a href="#w-vper">V-PER (neu)</a><a href="#w-produkte">Produktpalette</a><a href="#w-technik">Technische Daten</a><a href="#w-zubehoer">Zubehör</a><a href="#w-studien">Studien</a><a href="#w-reibung">Reibung &amp; Belastung</a><a href="#w-kontakt">Service &amp; Kontakt</a>
+    </div></nav>
+  </div>
+
+  <!-- ================= FLUITEX ================= -->
+  <main class="panel" id="panel-fluitex">
+    <div class="hero" id="f-ueberblick">
+      <img src="img/fluitex-cover.jpg" alt="">
+      <div class="wrap">
+        <span class="kicker">Kundenlösungen</span>
+        <h1>FLUITEX®<br>Fluidisiergewebe</h1>
+        <p>Die beste Lösung für den Transport und die Lagerung von pulverförmigen Schüttgütern.</p>
+      </div>
+    </div>
+
+    <section class="block alt">
+      <div class="wrap grid2">
+        <div>
+          <div class="eyebrow">Kurze Übersicht</div>
+          <h2>Anwendung und Einsatzbereiche</h2>
+          <p class="lead">FLUITEX® Fluidisiergewebe werden weltweit eingesetzt, um Schüttgut in Form von Granulat oder Pulver zu befördern. Sie sorgen für einen schnellen, störungsfreien Transport in Luftförderrinnen, eine komplette Entladung von Silos, Lkws, Eisenbahnwaggons und Schiffen sowie eine optimale Beschichtung in Wirbelsinterbecken.</p>
+          <h3>Anwendungsgebiete</h3>
+          <div class="pills" style="margin-bottom:18px">
+            <span class="pill">Zementindustrie</span><span class="pill">Kalk- und Gipsindustrie</span><span class="pill">Aluminiumindustrie</span><span class="pill">Kohlekraftwerke</span><span class="pill">Müllverbrennungsanlagen</span><span class="pill">Chemische Industrie</span><span class="pill">Düngemittelindustrie</span><span class="pill">Pulverbeschichtungen</span>
+          </div>
+          <h3>Einsatzbereiche</h3>
+          <ul class="check">
+            <li>Pneumatische Be- und Entladesysteme</li>
+            <li>Luftförderrinnen</li>
+            <li>Lager- und Homogenisierungssilos</li>
+            <li>Wirbelsinterbecken</li>
+            <li>Entleerungs- und Auflockerungssysteme für den Fahrzeugbau (Lkw – Eisenbahnwaggons – Schiffe – Container)</li>
+          </ul>
+        </div>
+        <div class="grid2" style="gap:14px;align-content:start">
+          <div class="photo"><img src="img/fluitex-silo.jpg" alt="Silo-Anlage"></div>
+          <div class="photo"><img src="img/fluitex-anlage.jpg" alt="Förderanlage für Schüttgut"></div>
+          <div class="card" style="grid-column:1/-1">
+            <div class="grid3" style="gap:12px">
+              <div class="stat"><b>1880</b><span>gegründet</span></div>
+              <div class="stat"><b>2.400 mm</b><span>max. Webbreite</span></div>
+              <div class="stat"><b>ISO 9001</b><span>DIN EN ISO 9001:2015</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECHNER -->
+    <section class="block" id="f-rechner">
+      <div class="wrap">
+        <div class="eyebrow">Auslegung</div>
+        <h2>Luftdurchlässigkeitsrechner</h2>
+        <p class="lead">Geben Sie den gewünschten Luftvolumenstrom und den Druckverlust über das Gewebe ein. Der Rechner ermittelt den äquivalenten Widerstand bei der Referenz-Luftmenge von 400&nbsp;m³/m²/h und schlägt den passenden FLUITEX®-Gewebetyp vor – nach dem Prinzip des Mühlen-Sohn-Rechenschiebers.</p>
+        <div class="calc">
+          <div class="card">
+            <div class="field">
+              <label for="qVal">Luftvolumenstrom (air volume flow)</label>
+              <div class="inrow">
+                <input id="qVal" type="number" inputmode="decimal" min="0" step="any" value="400">
+                <select id="qUnit">
+                  <option value="1">m³/m²/h</option>
+                  <option value="6">l/dm²/min</option>
+                  <option value="18.288">cf/sf/min</option>
+                  <option value="0.6">cc/cm²/min</option>
+                </select>
+              </div>
+              <div class="presets" data-target="qVal">
+                <button data-v="100">100</button><button data-v="200">200</button><button data-v="300">300</button><button data-v="400">400</button><button data-v="500">500</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pVal">Druckverlust über das Gewebe (pressure drop)</label>
+              <div class="inrow">
+                <input id="pVal" type="number" inputmode="decimal" min="0" step="any" value="800">
+                <select id="pUnit">
+                  <option value="1">mmWS (mmWG)</option>
+                  <option value="10197.16">bar</option>
+                  <option value="10.19716">mbar</option>
+                  <option value="0.1019716">Pa</option>
+                  <option value="25.4">inch Water</option>
+                </select>
+              </div>
+              <div class="presets" data-target="pVal">
+                <button data-v="150">150</button><button data-v="350">350</button><button data-v="800">800</button><button data-v="1200">1.200</button><button data-v="1600">1.600</button>
+              </div>
+            </div>
+            <p class="hint" style="margin:0">Umrechnung: 1&nbsp;l/dm²/min = 6&nbsp;m³/m²/h · 1&nbsp;cf/sf/min = 18,288&nbsp;m³/m²/h · 1&nbsp;cc/cm²/min = 0,6&nbsp;m³/m²/h · 1&nbsp;mmWS ≈ 9,81&nbsp;Pa (Broschüre gerundet: 10&nbsp;Pa) · 1&nbsp;inch Water = 25,4&nbsp;mmWS.</p>
+          </div>
+
+          <div class="result" id="result" aria-live="polite"></div>
+        </div>
+        <p class="foot">Berechnungsgrundlage: Der Druckverlust verhält sich proportional zum Luftvolumenstrom (wie auf dem Rechenschieber: beide Skalen logarithmisch mit gleicher Teilung). Widerstand bei 400&nbsp;m³/m²/h = Druckverlust × 400 / Luftvolumenstrom. Bereichsgrenzen der Gewebetypen abgelesen von der Farbskala des Rechenschiebers (ca. 1.400 / 1.000 / 560 / 250&nbsp;mmWS). Die Empfehlung ersetzt keine Prüfung durch Mühlen Sohn; Toleranzen und weitere technische Daten siehe Datenblatt.</p>
+      </div>
+    </section>
+
+    <!-- PRODUKTPALETTE -->
+    <section class="block alt" id="f-produkte">
+      <div class="wrap">
+        <div class="eyebrow">Stark und solide</div>
+        <h2>Produktpalette Fluidisiergewebe</h2>
+        <p class="lead">Die verschiedenen Druckdifferenzwerte der Mühlen Sohn Fluidisiergewebe können dank farbiger Kennfäden mit einem Blick geprüft werden.</p>
+        <div class="grid3" id="prodCards"></div>
+        <div class="grid3" style="margin-top:18px">
+          <div class="card prod"><span class="tag">Sondergewebe</span><h3>PES 700-1/T</h3><div class="meta">Sehr dünnes Polyestergewebe · Dicke: 0,6&nbsp;mm</div></div>
+          <div class="card prod"><span class="tag">Zubehör</span><h3>Siloschlauch</h3><div class="meta">71&nbsp;mm Innendurchmesser · Wandstärke: ca. 1&nbsp;mm · Polyester, halbseitig mit gelbem Polyurethan beschichtet</div></div>
+          <div class="card prod"><span class="tag">Sonderfertigung</span><h3>Konen und Ronden</h3><div class="meta">Individuelle Konen und Sonderteile nach Kundenwunsch, z.&nbsp;B. mit Flansch, Kragen, Imprägnierung, Zeltkeder, Kordelschnur oder Moosgummi. Technische Daten und Toleranzen auf Anfrage.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNISCHE DATEN -->
+    <section class="block" id="f-technik">
+      <div class="wrap">
+        <div class="eyebrow">Produktübersicht</div>
+        <h2>Technische Spezifikationen</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Produktname</th><th>Luftdurchlässigkeit<br>bei 400 m³/m²/h²</th><th>Gewicht³</th><th>Temperatur&shy;einsatzbereich</th><th>Max. Breite⁴</th><th>Reißfestigkeit⁵ Kette</th><th>Reißfestigkeit⁵ Schuss</th></tr></thead>
+            <tbody id="techBody"></tbody>
+          </table>
+        </div>
+        <p class="foot">¹ Dicke in Anlehnung an DIN EN ISO 5084. ² 1&nbsp;mmWS = 10&nbsp;N/m² = 10&nbsp;Pa. ³ Gemessen bei Raumklima in Anlehnung an DIN EN 12127. ⁴ Toleranzen und weitere technische Daten siehe Datenblatt. Sondergrößen auf Anfrage. ⁵ Reißfestigkeit in Anlehnung an DIN EN ISO 13934-1.</p>
+        <div class="grid2" style="margin-top:24px">
+          <div class="card"><h3>FLUITEX® AD – Para-Aramid</h3><p style="margin:0">Besonders hitzebeständig – kurzzeitig sind sogar Temperaturen bis zu 350&nbsp;°C möglich. Extrem schnittfest; unter Extrembedingungen und bei sehr scharfkantigen Materialien bietet es die längstmögliche Einsatzzeit.</p></div>
+          <div class="card"><h3>FLUITEX® AN – Meta-Aramid</h3><p style="margin:0">Sehr temperaturbeständig und äußerst resistent gegen Einflüsse durch Säuren und Laugen. Bei hoher Chemikalienbelastung und einem Temperaturbereich bis zu 250&nbsp;°C die beste Lösung.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VORTEILE -->
+    <section class="block alt" id="f-vorteile">
+      <div class="wrap">
+        <div class="eyebrow">Ihr Vorteil ist unser Ziel</div>
+        <h2>FLUITEX® – Ihre Vorteile</h2>
+        <div class="pills" style="margin-bottom:28px">
+          <span class="pill">Langlebigkeit</span><span class="pill">Kein Bananeneffekt</span><span class="pill">Selbstreinigend</span><span class="pill">Geringe/keine Stillstandzeiten</span><span class="pill">Energieeinsparung</span><span class="pill">Hohe Reißfestigkeit</span><span class="pill">Hoher Abriebswiderstand</span><span class="pill">Schnelle/vollständige Entleerung</span><span class="pill">Keine Kuchenbildung</span><span class="pill">Gleichmäßige Luftdurchlässigkeit</span><span class="pill">Geringe Wartungskosten</span><span class="pill">Höchste Produktivität</span><span class="pill">Glatte Oberfläche</span><span class="pill">Formstabilität</span>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>Glatte Oberfläche</h3><ul class="check"><li>Verhindert den Abrieb</li><li>Keine Feuchtigkeitsaufnahme</li><li>Keine Bildung von Pilzen, Bakterien und Fäulnis</li><li>Starker Selbstreinigungseffekt</li><li>Keine Rückstandsbildung – kein Anbacken</li><li>Störungsfreier Betrieb – komplette Entleerung</li></ul></div>
+          <div class="card"><h3>Spezielle Webtechnologie</h3><ul class="check"><li>Verhindert den Abrieb</li><li>Gleichmäßige Luftdurchlässigkeit</li><li>Starker Selbstreinigungseffekt – kein Anbacken</li><li>Konstanter Luftwiderstand über die Gesamtlebensdauer</li><li>Ideale Vermischung/Fluidisierung</li></ul></div>
+          <div class="card"><h3>Konstante Luftdurchlässigkeit</h3><ul class="check"><li>Gleichmäßiger Materialfluss ohne Unterbrechungen</li><li>Vollständige Entleerung ohne Rückstände</li><li>Ideale Vermischung/Fluidisierung</li></ul></div>
+          <div class="card"><h3>Hohe Reißfestigkeit</h3><ul class="check"><li>Formstabiles Gewebe – keine Dehnung</li><li>Kein Bananeneffekt</li></ul></div>
+        </div>
+        <div class="card" style="margin-top:18px;background:var(--green);color:#fff;border:0">
+          <div class="eyebrow" style="color:#fff;opacity:.8">Ergebnis</div>
+          <div class="grid3" style="gap:10px;font-weight:700"><div>Höchste Produktivität</div><div>Hohe Energieeffizienz</div><div>Lange Lebensdauer</div><div>Geringe Instandhaltungskosten</div></div>
+        </div>
+        <div class="grid3" style="margin-top:24px">
+          <div class="card"><h3>Webtechnologie</h3><p style="margin:0">Moderne Webstühle ermöglichen eine Breite von bis zu 2.400&nbsp;mm bei gleichbleibend verlässlicher Qualität.</p></div>
+          <div class="card"><h3>Laser</h3><p style="margin:0">Computergesteuerte Laserschneidmaschinen gewährleisten Genauigkeit und Wiederholbarkeit für Serienteile.</p></div>
+          <div class="card"><h3>Maßgeschneiderte Konfektion</h3><p style="margin:0">Zuschnitt nach Kundenspezifikation oder Zeichnung – auf Wunsch bereits mit den passenden Bohrlöchern.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTS -->
+    <section class="block" id="f-tests">
+      <div class="wrap grid2">
+        <div>
+          <div class="eyebrow">Testergebnisse</div>
+          <h2>Abrieb und Luftdurchlässigkeit</h2>
+          <p>FLUITEX® Gewebe weist im Gegensatz zum Wettbewerbs-Spinnfasergewebe einen <b>gleichbleibenden Luftdurchlässigkeitswiderstand über die gesamte Lebensdauer</b> des Gewebes auf. Dadurch ergibt sich eine <b>bis zu 50&nbsp;% längere Lebensdauer*</b> des FLUITEX®-Gewebes.</p>
+          <p class="foot">* Lebensdauer variiert je nach Anwendung, Schüttgut usw.</p>
+          <div class="tablewrap" style="margin-top:14px"><table style="min-width:0"><thead><tr><th colspan="2">Prüfbedingungen Abrieb (Martindale, DIN 12947-1)</th></tr></thead><tbody>
+            <tr><td>Belastung</td><td>ca. 1,0&nbsp;kg</td></tr><tr><td>Scheuermittel</td><td>Scheuerpapier, Körnung 80</td></tr><tr><td>Gewebestärke</td><td>5,0&nbsp;mm</td></tr><tr><td>Temperatur</td><td>20&nbsp;°C (Raumtemperatur)</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--ink)">Luftdurchlässigkeitswiderstand über die Lebensdauer</h3>
+          <svg viewBox="0 0 420 240" role="img" aria-label="Schematischer Verlauf: FLUITEX E 800/5 konstant, Wettbewerbs-Spinnfasergewebe abnehmend">
+            <g font-size="11" fill="#5d6763">
+              <line x1="50" y1="200" x2="400" y2="200" stroke="#ccc"/><line x1="50" y1="20" x2="50" y2="200" stroke="#ccc"/>
+              <text x="44" y="204" text-anchor="end">0</text><text x="44" y="159" text-anchor="end">200</text><text x="44" y="114" text-anchor="end">400</text><text x="44" y="69" text-anchor="end">600</text><text x="44" y="24" text-anchor="end">800</text>
+              <text x="225" y="225" text-anchor="middle">Lebensdauer* →</text>
+              <text x="12" y="110" transform="rotate(-90 12 110)" text-anchor="middle">mmWS</text>
+            </g>
+            <line x1="50" y1="20" x2="400" y2="20" stroke="#00843d" stroke-width="3"/>
+            <path d="M50 20 L110 30 L170 55 L230 70 L290 95 L350 105 L400 125" fill="none" stroke="#8a948f" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="395" y="14" text-anchor="end" font-size="12" font-weight="700" fill="#00843d">FLUITEX® E 800/5</text>
+            <text x="395" y="142" text-anchor="end" font-size="12" fill="#5d6763">Wettbewerb Spinnfasergewebe</text>
+          </svg>
+          <p class="foot">Schematische Darstellung nach Broschüre (Testergebnisse).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="f-kontakt">
+      <div class="wrap">
+        <div><h3>Broschüre</h3><p>Die vollständige FLUITEX®-Broschüre als PDF.</p><a class="btn ghost" href="docs/Fluitex.pdf" target="_blank" rel="noopener">PDF öffnen</a></div>
+        <div><h3>Mühlen Sohn GmbH &amp; Co. KG</h3><p>Lindenstraße 16/1<br>89134 Blaustein</p></div>
+        <div><h3>Kontakt</h3><p>Telefon: <a href="tel:+4973048010">+49 7304 / 801-0</a><br><a href="mailto:info@muehlen-sohn.de">info@muehlen-sohn.de</a><br><a href="https://www.muehlen-sohn.de" target="_blank" rel="noopener">www.muehlen-sohn.de</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= WELLPAPPE ================= -->
+  <main class="panel" id="panel-wellpappe">
+    <div class="hero" id="w-ueberblick">
+      <img src="img/wellpappe-cover.jpg" alt="">
+      <div class="wrap">
+        <span class="kicker">Kundenspezifische Lösungen</span>
+        <h1>Wellpappengurte</h1>
+        <p>Individuelle Lösungen für einen reibungslosen Ablauf Ihrer Produktionsprozesse.</p>
+      </div>
+    </div>
+
+    <section class="block alt">
+      <div class="wrap grid2">
+        <div>
+          <div class="eyebrow">Kurze Übersicht</div>
+          <h2>Anwendungsindustrien und Einsatzbereiche</h2>
+          <p class="lead">Die Mühlen Sohn Wellpappengurte wurden speziell für den Einsatz in der Heiz- und Zugpartie einer Wellpappenanlage entwickelt.</p>
+          <h3>Vier Funktionen</h3>
+          <div class="grid2" style="gap:10px;margin-bottom:18px">
+            <div class="card" style="padding:14px"><b>1</b> Einwandfreier Transport</div>
+            <div class="card" style="padding:14px"><b>2</b> Geradeauslauf</div>
+            <div class="card" style="padding:14px"><b>3</b> Druck und Kontakt zu den Heizplatten</div>
+            <div class="card" style="padding:14px"><b>4</b> Bestmögliche Trocknung der Wellpappe</div>
+          </div>
+          <p>Universell einsetzbar – auf allen bekannten Maschinentypen weltweit, besonders erfolgreich auf modernen Hochleistungs-Wellpappenanlagen. Speziell entwickelt für Maschinen mit Belastungswalzen-, Lufthauben- oder Flächenpress-Systemen.</p>
+        </div>
+        <div>
+          <div class="photo" style="margin-bottom:16px"><img src="img/wellpappe-anlage.jpg" alt="Gurt in der Anlage"></div>
+          <div class="card">
+            <h3>Ihre Vorteile im Produktionsprozess</h3>
+            <ul class="check">
+              <li>Unempfindlichkeit gegen äußere Einflüsse</li>
+              <li>Bessere Feuchtigkeitsregulierung durch hygroskopische Fasern</li>
+              <li>Hoher Reibungskoeffizient = gute Papiermitnahme</li>
+              <li>Bessere und gleichmäßigere Verklebung der Wellpappe</li>
+              <li>Guter Geradeauslauf · Gute Laufruhe – weniger Lärm</li>
+              <li>Reparabel bei eventuellen Beschädigungen</li>
+              <li>Weniger Randverschnitt · Höhere Geschwindigkeiten</li>
+              <li>Für jeden Produktmix · Bis zu 50&nbsp;% weniger Abfall</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block vper" id="w-vper">
+      <div class="wrap grid2">
+        <div>
+          <span class="newtag">Neu · zum Patent angemeldet</span>
+          <h2 style="font-size:clamp(2.2rem,6vw,3.6rem);margin:.2em 0 .1em">V-PER</h2>
+          <p style="font-size:1.2rem;font-weight:700;margin-bottom:1em">Die neue Obergurt-Generation für maximale Performance.</p>
+          <h3>Innovative V-Webung</h3>
+          <p>Die zum Patent angemeldete V-Struktur des Gewebes funktioniert wie ein moderner Reifen: Sie reduziert spürbar Vibrationen und leitet effektiv Feuchtigkeit zu den Seiten hin ab. Dies ermöglicht maximale Geschwindigkeit der Wellpappenanlage – selbst unter anspruchsvollen Bedingungen.</p>
+          <div class="photo" style="margin-top:16px"><img src="img/vper-gewebe.jpg" alt="V-PER Gewebe mit V-Struktur" style="aspect-ratio:auto"></div>
+        </div>
+        <div>
+          <div class="photo" style="margin-bottom:18px"><img src="img/vper-titel.jpg" alt="V-PER Titelmotiv" style="aspect-ratio:auto;max-height:420px;object-position:top"></div>
+          <h3>Das Regenreifen-Prinzip</h3>
+          <p><b>Mühlen Sohn V-PER leitet Feuchtigkeit gezielt zur Seite ab.</b> Dank der zum Patent angemeldeten V-Gewebestruktur wird Feuchtigkeit nicht nur effektiv durch den Gurt abgeleitet, sondern auch aktiv zur Seite geführt. So vereint das Gewebe die Vorteile der offenen Webstruktur der bisherigen Gurte mit dem innovativen V-Profil. Das Ergebnis: optimale Planlage und noch schnellere Trocknung.</p>
+          <p>Minimale Vibrationen gewährleisten zudem einen besonders ruhigen Lauf und beste Verklebung der Wellpappe.</p>
+        </div>
+      </div>
+      <div class="wrap" style="margin-top:28px">
+        <h3>Vorteile auf einen Blick</h3>
+        <div class="grid3">
+          <div class="card vcard"><h3>Perfekt</h3><p style="margin:0">Beste Wellpappenqualität dank optimaler Verklebung – ermöglicht durch minimale Vibrationen.</p></div>
+          <div class="card vcard"><h3>Permeabel</h3><p style="margin:0">Effiziente Entfeuchtung durch die offene Gewebestruktur und das zum Patent angemeldete V-Profil, das den seitlichen Feuchtigkeitstransport aktiv unterstützt.</p></div>
+          <div class="card vcard"><h3>Performant</h3><p style="margin:0">Maximale Produktionsgeschwindigkeit für höchsten Output – zuverlässig bei allen Wellpappentypen.</p></div>
+        </div>
+        <p style="margin-top:20px"><b>Mühlen Sohn V-PER sorgt für schnelle Entfeuchtung, perfekte Planlage und maximalen Output in Ihrer Wellpappenproduktion.</b></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn" href="docs/V-PER.pdf" target="_blank" rel="noopener">Flyer V-PER (PDF)</a>
+          <a class="btn ghost" href="https://www.muehlen-sohn.com/V-PER" target="_blank" rel="noopener">Webspecial: muehlen-sohn.com/V-PER</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="w-produkte">
+      <div class="wrap">
+        <div class="eyebrow">Stark und solide</div>
+        <h2>Produktpalette</h2>
+        <div class="grid2" id="beltCards"></div>
+      </div>
+    </section>
+
+    <section class="block alt" id="w-technik">
+      <div class="wrap">
+        <div class="eyebrow">Technische Daten</div>
+        <h2>Produktübersicht und technische Daten</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Produktname</th><th>Material</th><th>Dicke¹ (ca.)</th><th>Temperaturbeständigkeit² a) Dauer · b) Kurzzeit · c) Schmelz-/Zersetzungspunkt</th><th>Breite³ min.⁴</th><th>Breite max.</th></tr></thead>
+            <tbody id="beltBody"></tbody>
+          </table>
+        </div>
+        <p class="foot">¹ Basierend auf DIN EN ISO 5084. Toleranzen und weitere technische Daten in den Datenblättern. ² Bei trockener Hitze. ³ Bis zu max. 1&nbsp;% Schrumpf – aus Erfahrung ca. 0,5&nbsp;%. ⁴ Weniger als 1.600&nbsp;mm auf Anfrage. ⁵ Randarmierung aus Aramid. ⁶ MAX PULL Antistatik ist sowohl ein beschichteter als auch ein antistatischer Gurt.</p>
+      </div>
+    </section>
+
+    <section class="block" id="w-zubehoer">
+      <div class="wrap">
+        <div class="eyebrow">Trommelbelag, Randarmierung und Gurtklammerung</div>
+        <h2>Zubehör &amp; Technologien</h2>
+        <div class="grid2">
+          <div class="card prod"><span class="tag">Trommelbelag</span><h3>SUPER WRAP LAG</h3><div class="meta">Für alle Wellpappenanlagen · selbsthaftende Schicht ohne zusätzlichen Kleber · hohe Temperatur- und Chemikalienbeständigkeit, hoher Reibungskoeffizient</div><h4>Vorteile</h4><ul class="check"><li>Hochfeste Haftung</li><li>Keine gefährlichen Substanzen</li><li>Reibwert bleibt über die gesamte Lebensdauer konstant</li><li>Schnelle, leichte Installation → 50&nbsp;% Zeitersparnis gegenüber normaler Installation</li></ul></div>
+          <div class="card prod"><span class="tag">Trommelbelag</span><h3>SUPER GRIP</h3><div class="meta">Für alle Wellpappenanlagen · Befestigung mit Kleber · hohe Temperatur- und Chemikalienbeständigkeit, hoher Reibungskoeffizient</div><h4>Vorteile</h4><ul class="check"><li>Hochfeste Haftung</li><li>Keine Verschmutzung der Gurtrückseite durch Gummiabrieb</li><li>Reibwert bleibt über die gesamte Lebensdauer konstant</li><li>Notlaufeigenschaften bis zum geplanten Wechsel</li></ul></div>
+          <div class="card prod"><span class="tag">Patentiert</span><h3>HOT JAW Klammerung mit Beflockung</h3><ul class="check"><li>Abdruckfreie Produktion – kein Kontakt der Klammern mit Wellpappe, Heizplatten oder Presssystem</li><li>Beflockung schützt die Pappe vor Abdrücken oder Blasenbildung</li><li>Keine Schwächung des Gewebes, da kein Schneiden</li><li>Besonders langlebig – Klammern unterhalb der Verschleißgrenze eingepresst</li><li>Optimale Abrolleigenschaften, weniger Lärm · adäquate Atmungsaktivität · reparabel</li></ul></div>
+          <div class="card prod"><span class="tag">Gurtschutz</span><h3>Eingewebte Aramid-Randarmierung</h3><div class="meta">Beim Einsatz von Flächenpresssystemen steigt die Temperatur im Gurt speziell im Randbereich um 40–60&nbsp;°C.</div><ul class="check"><li>Höhere Temperatur- und Abriebbeständigkeit im Randbereich</li><li>Variable Breite des Kantenschutzes</li><li>Gleichmäßiges Feuchtigkeitsniveau in Mitte und Rand</li><li>Bis ca. 25–50&nbsp;% mehr Laufmeterleistung im Vergleich zu Wettbewerbsprodukten</li><li>Ideal bei wechselnden Papierbreiten, vielen Auftragswechseln, hoher Heizplattentemperatur</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="w-studien">
+      <div class="wrap">
+        <div class="eyebrow">Bewährte Studien</div>
+        <h2>Abriebbeständigkeit</h2>
+        <p class="lead">Scheuerprüfung nach DIN 53863 mit „FRANK“-Scheuerprüfgerät Typ 666 · Belastung 1,0&nbsp;kg · Scheuerpapier Körnung 280 · 10.000 Scheuerungen. <b>Der AQUA PULL S hat eine dreifach höhere Abriebresistenz als Nadelfilze.</b></p>
+        <div class="card bars" style="max-width:820px">
+          <div class="bar"><span class="bn">AQUA PULL AE (mit eingewebtem Kantenschutz)</span><div class="tr"><div class="fl" style="width:27.6%;background:var(--green)"></div></div><b>4,7&nbsp;%</b></div>
+          <div class="bar"><span class="bn">AQUA PULL S</span><div class="tr"><div class="fl" style="width:39.4%;background:#3fa56b"></div></div><b>6,7&nbsp;%</b></div>
+          <div class="bar"><span class="bn">Nadelfilz</span><div class="tr"><div class="fl" style="width:100%;background:#9aa39f"></div></div><b>17,0&nbsp;%</b></div>
+          <p class="foot" style="margin:0">Abrieb in % (geringer = besser).</p>
+        </div>
+
+        <div class="grid2" style="margin-top:32px">
+          <div class="card">
+            <h3>Feuchtigkeits-/Dampfaufnahme und -abgabe</h3>
+            <p>Gewebter Mühlen Sohn Gurt im Vergleich zum Nadelfilz:</p>
+            <ul class="check"><li>Der Gurt nimmt die Feuchtigkeit besser auf</li><li>Bessere Feuchtigkeitsregulierung</li><li>Trockenere Ränder der Wellpappe</li><li>Gleichmäßiges Feuchtigkeitsprofil</li><li>Gutes Eindringen von Dampf aus der Wellpappe in den Gurt</li></ul>
+            <p class="foot">Annahmen der Auswertung: Obergurt 39,0&nbsp;m × 2.500&nbsp;mm (97,5&nbsp;m²), Ø ~250&nbsp;m/min, 2 Schichten = 16&nbsp;h, Vorlauf 4&nbsp;s, Rücklauf 6&nbsp;s.</p>
+          </div>
+          <div class="card">
+            <h3>Temperaturprofil &amp; Wirtschaftlichkeit</h3>
+            <p>Bei schmalen Papierbreiten steigt die Temperatur im Gurtrandbereich erheblich. Mit der eingewebten Randarmierung des AQUA PULL AE stellt sich eine Laufleistung von <b>60–80 Mio. Laufmeter</b> und mehr ein.</p>
+            <div class="grid2" style="gap:10px">
+              <div class="kpi"><span>Belastungswalzen</span>Rand 80–100&nbsp;°C<br>Mitte 65–80&nbsp;°C</div>
+              <div class="kpi"><span>Flächenpresssysteme</span>Rand 120–140&nbsp;°C<br>Mitte 80–95&nbsp;°C</div>
+            </div>
+            <p style="margin-top:12px">Weniger Randverschnitt durch sichere Verklebung im Randbereich: <b>Reduzierung von Abfall um bis zu 50&nbsp;%</b>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="w-reibung">
+      <div class="wrap">
+        <div class="eyebrow">Reibungskoeffizient · Transporteigenschaften</div>
+        <h2>Belastungsrechner</h2>
+        <p class="lead">Die notwendige Zugkraft wird über die Reibung zwischen Gurt und Wellpappe übertragen. Je höher der Reibungskoeffizient, desto geringer die nötige Belastung – und damit Reibwiderstand und Energieaufnahme im Presssystem. Benötigte Belastung = Zugkraft / μ.</p>
+        <div class="card">
+          <div class="mini">
+            <div class="field" style="margin:0"><label for="zug">Zugkraft (kg)</label><div class="inrow"><input id="zug" type="number" inputmode="decimal" min="0" step="any" value="3000"></div></div>
+            <div class="kpi"><span>AQUA PULL S · μ = 0,42</span><b id="lAqua">–</b></div>
+            <div class="kpi"><span>Nadelfilz · μ = 0,33</span><b id="lFilz">–</b></div>
+            <div class="kpi" style="background:var(--green-lt)"><span>Weniger Belastung</span><b id="lDiff">–</b></div>
+          </div>
+          <p class="foot">Beispiel aus der Broschüre: 3.000&nbsp;kg Zugkraft → AQUA PULL S ca. 7.100&nbsp;kg Belastung, Nadelfilz ca. 9.100&nbsp;kg.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="w-kontakt">
+      <div class="wrap">
+        <div><h3>Weltweiter Service</h3><p>24 Stunden am Tag, 365 Tage im Jahr erreichbar.<br>Notfall-Service-Nummer für Wellpappengurte:</p><a class="emerg" href="tel:+497304801333">+49 7304-801333</a></div>
+        <div><h3>Broschüren</h3><p>Wellpappengurte-Broschüre und V-PER-Flyer als PDF.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn ghost" href="docs/Wellpappe.pdf" target="_blank" rel="noopener">Broschüre</a><a class="btn ghost" href="docs/V-PER.pdf" target="_blank" rel="noopener">V-PER-Flyer</a></div></div>
+        <div><h3>Mühlen Sohn GmbH &amp; Co. KG</h3><p>Lindenstraße 16/1, 89134 Blaustein<br>Telefon: <a href="tel:+4973048010">+49 7304 / 801-0</a><br><a href="mailto:info@muehlen-sohn.de">info@muehlen-sohn.de</a><br><a href="https://www.muehlen-sohn.de" target="_blank" rel="noopener">www.muehlen-sohn.de</a></p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ================= DATEN (aus den Broschüren) ================= */
+const TYPES = [ // Reihenfolge: Bereichsgrenzen vom Rechenschieber (mmWS bei 400 m³/m²/h)
+  {id:'E 150',  rated:150,  min:0,    max:250,      color:'var(--e150)',  thread:'Ohne Kennfaden',      text:'#1d2321', thick:'3 mm | 5 mm'},
+  {id:'E 350',  rated:350,  min:250,  max:560,      color:'var(--e350)',  thread:'Grüner Kennfaden',    text:'#fff', thick:'4 mm | 5 mm | 6 mm | 8 mm', aramid:true},
+  {id:'E 800',  rated:800,  min:560,  max:1000,     color:'var(--e800)',  thread:'Schwarzer Kennfaden', text:'#fff', thick:'4 mm | 5 mm | 6 mm | 8 mm', aramid:true},
+  {id:'E 1200', rated:1200, min:1000, max:1400,     color:'var(--e1200)', thread:'Roter Kennfaden',     text:'#fff', thick:'5 mm'},
+  {id:'E 1600', rated:1600, min:1400, max:Infinity, color:'var(--e1600)', thread:'Blauer Kennfaden',    text:'#fff', thick:'5 mm'},
+];
+const T_PES = '–60 °C – +150 °C<br>kurzzeitig: +200 °C';
+const SPEC = [
+  {g:'FLUITEX® E – Dicke¹ 3 mm, Polyester (PES)', rows:[['E 150/3',150,'2.400 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 1.000 N/cm']]},
+  {g:'FLUITEX® E – Dicke¹ 4 mm, Polyester (PES)', rows:[['E 350/4',350,'2.900 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 1.500 N/cm'],['E 800/4',800,'3.100 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 1.500 N/cm']]},
+  {g:'FLUITEX® E – Dicke¹ 5 mm, Polyester (PES)', rows:[['E 150/5',150,'3.400 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 2.000 N/cm'],['E 350/5',350,'3.600 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 2.000 N/cm'],['E 800/5',800,'3.800 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 2.000 N/cm'],['E 1200/5',1200,'3.900 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 2.000 N/cm'],['E 1600/5',1600,'4.000 g/m²',T_PES,'2.400 mm','> 4.500 N/cm','> 2.000 N/cm']]},
+  {g:'FLUITEX® E – Dicke¹ 6 mm, Polyester (PES)', rows:[['E 350/6',350,'4.300 g/m²',T_PES,'2.400 mm','> 5.000 N/cm','> 3.000 N/cm'],['E 800/6',800,'4.500 g/m²',T_PES,'2.400 mm','> 5.000 N/cm','> 3.000 N/cm']]},
+  {g:'FLUITEX® E – Dicke¹ 8 mm, Polyester (PES)', rows:[['E 350/8',350,'5.500 g/m²',T_PES,'2.400 mm','> 7.000 N/cm','> 4.000 N/cm'],['E 800/8',800,'5.700 g/m²',T_PES,'2.400 mm','> 7.000 N/cm','> 4.000 N/cm']]},
+  {g:'FLUITEX® AD – Dicke¹ 4,5 mm, Para-Aramid', rows:[['AD 350',350,'2.650 g/m²','–60 °C – +250 °C<br>kurzzeitig: +350 °C','2.200 mm','> 2.500 N/cm','> 1.000 N/cm'],['AD 800',800,'2.650 g/m²','–60 °C – +250 °C<br>kurzzeitig: +350 °C','2.200 mm','> 2.500 N/cm','> 1.000 N/cm']]},
+  {g:'FLUITEX® AN – Dicke¹ 4,5 mm, Meta-Aramid', rows:[['AN 350',350,'3.000 g/m²','–60 °C – +250 °C<br>kurzzeitig: +300 °C','2.200 mm','> 2.500 N/cm','> 3.000 N/cm'],['AN 800',800,'3.000 g/m²','–60 °C – +250 °C<br>kurzzeitig: +300 °C','2.200 mm','> 2.500 N/cm','> 3.000 N/cm']]},
+  {g:'PES – Dicke¹ 0,6 mm, Polyester (PES)', rows:[['PES 700-1/T',350,'400 g/m²',T_PES,'1.710 mm','> 1.000 N/cm','> 500 N/cm',true]]},
+];
+const BELTS = [
+  {n:'AQUA PULL S', cat:'Gurte für den universellen Einsatz', pos:'Untergurt', feat:['Universelle Anwendung','Passend für alle Belastungssysteme','Speziell für Wellpappenanlagen entwickelt'], adv:['Ausgezeichnetes Feuchtigkeitsmanagement','Optimaler Transport der Wellpappe','Lange Lebensdauer']},
+  {n:'AQUA PULL AE', cat:'Gurte für den universellen Einsatz', pos:'Obergurt', feat:['Universeller Einsatz','Spezieller Aramid-Hybrid-Rand – Kombination aus Feuchtigkeitsmanagement und Hitze- bzw. Abriebbeständigkeit im Randbereich'], adv:['Exzellentes Feuchtigkeitsmanagement und gleichmäßige Verklebung über die gesamte Gurtbreite, auch im Randbereich','Extra lange Lebensdauer durch Hybrid-Aramid-Rand']},
+  {n:'AQUA ULTRA AE', cat:'Gurte für Hochgeschwindigkeitsanlagen', pos:'Obergurt', feat:['Speziell für Hochgeschwindigkeitsmaschinen (maximale Geschwindigkeit möglich)','Besonders für Mikrofluten (Fein- und Feinstwelle) zu empfehlen','Offene Webstruktur für Dampfdurchlässigkeit, auch bei hohen Geschwindigkeiten','Eingewebte Aramid-Ränder für mehr Robustheit'], adv:['Produktivitätssteigerung (höhere Geschwindigkeit möglich)','Exzellentes Feuchtigkeitsmanagement, auch bei höheren Geschwindigkeiten','Höhere Temperatur- und Abriebbeständigkeit im Randbereich','Extrem lange Lebensdauer durch Aramid-Rand']},
+  {n:'AQUA RUN AE', cat:'Gurte für Hochgeschwindigkeitsanlagen', pos:'Obergurt', feat:['Für höchste Produktionsgeschwindigkeiten','Besonders empfehlenswert für schwere Pappe, Doppel- oder Dreifach-Welle, aber auch für Fein- und Feinstwelle geeignet','Offene Webstruktur für Dampfdurchlässigkeit','Eingewebte Aramid-Ränder für mehr Robustheit'], adv:['Produktivitätssteigerung (höhere Geschwindigkeit möglich)','Exzellentes Feuchtigkeitsmanagement, auch bei höheren Geschwindigkeiten','Höhere Temperatur- und Abriebbeständigkeit im Randbereich','Extrem lange Lebensdauer durch Aramid-Ränder']},
+  {n:'MAX PULL S', cat:'Beschichteter Gurt für hohe Papiermitnahme', pos:'Untergurt', feat:['Auch für „Semibeltless-Systeme“ als Ober- und Untergurt in der Zugpartie einsetzbar','Spezielle Silikonbeschichtung auf der Papierseite','Speziell für schwere Wellpappen und glatte Oberflächen sowie raue Papiere'], adv:['Sicherer, rutschfreier Transport durch Silikonbeschichtung (hoher Reibungskoeffizient)','Einwandfreie und gleichmäßige Verklebung über die gesamte Gurtbreite']},
+  {n:'MAX PULL ANTISTATIK', cat:'Beschichteter Antistatik-Gurt', pos:'Untergurt', feat:['Auch für „Semibeltless-Systeme“ als Ober- und Untergurt in der Zugpartie einsetzbar','Spezielle Silikonbeschichtung auf der Papierseite','Sichere Ableitung elektrostatischer Aufladung über die gesamte Lebensdauer','Speziell entwickelte Garnkombination mit Antistatikgarnen'], adv:['Erhöhte Arbeitssicherheit – kein Funkenflug','Sicherer und rutschfreier Transport durch Silikonbeschichtung','Reduzierter Ausschussanteil – keine Anhaftung der Pappe']},
+];
+const T_STD = 'a) bis zu 150 °C<br>b) 200 °C<br>c) 254 °C';
+const T_AR  = 'a) bis zu 150 °C (250 °C⁵)<br>b) 200 °C (350 °C⁵)<br>c) 254 °C (450 °C⁵)';
+const BELT_SPEC = [
+  {g:'Gurte für universellen Einsatz', rows:[['AQUA PULL S','100 % synthetisch','8 mm / 9 mm / 10 mm',T_STD,'1.600 mm','3.500 mm'],['AQUA PULL AE','100 % synthetisch, Aramid','8 mm / 9 mm / 10 mm',T_AR,'1.600 mm','3.500 mm']]},
+  {g:'Gurte für Hochgeschwindigkeitsanlagen', rows:[['AQUA ULTRA AE','100 % synthetisch, Aramid','7 mm',T_AR,'1.600 mm','3.500 mm'],['AQUA RUN AE','100 % synthetisch, Aramid','8 mm',T_AR,'1.600 mm','3.500 mm']]},
+  {g:'Beschichtete Gurte mit hoher Papiermitnahme', rows:[['MAX PULL S','100 % synthetisch, Silikon','9,3 mm<br>Beschichtung: 0,9 mm',T_STD,'1.600 mm','3.500 mm']]},
+  {g:'Gurte zur Ableitung elektrostatischer Aufladung', rows:[['MAX PULL ANTISTATIK⁶','100 % synthetisch, Silikon, Antistatikgarne','8 mm<br>Beschichtung: 0,6 mm',T_STD,'1.600 mm','3.500 mm']]},
+  {g:'Trommelbeläge', rows:[['SUPER WRAP LAG','100 % synthetisch, Silikon, selbstklebende Schicht','7,3 mm','bis zu 260 °C','–','–'],['SUPER GRIP','100 % synthetisch, Silikon, Gummi','8,4 mm','bis zu 260 °C','–','–']]},
+];
+
+/* ================= HILFSFUNKTIONEN ================= */
+const $ = s => document.querySelector(s);
+const fmt = (v, d=0) => isFinite(v) ? v.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0}) : '–';
+const fmtSig = v => { if(!isFinite(v)) return '–'; const d = v>=100?0:v>=10?1:v>=1?2:3; return fmt(v,d); };
+const typeOf = r => TYPES.find(t => r >= t.min && r < t.max);
+
+/* ================= NAVIGATION ================= */
+function show(tab){
+  $('#start').style.display='none'; $('#app').style.display='block';
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+tab));
+  $('#subnav-fluitex').hidden = tab!=='fluitex'; $('#subnav-wellpappe').hidden = tab!=='wellpappe';
+  try{ localStorage.setItem('ms-last', tab); }catch(e){}
+  if(location.hash.slice(1)!==tab) history.replaceState(null,'','#'+tab);
+  window.scrollTo(0,0);
+}
+function home(){ $('#app').style.display='none'; $('#start').style.display='flex'; history.replaceState(null,'',location.pathname); window.scrollTo(0,0); }
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open)));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+$('#homeBtn').addEventListener('click',home);
+document.querySelectorAll('.subnav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault(); const el=document.querySelector(a.getAttribute('href'));
+  const off=document.querySelector('.topbar').offsetHeight+8;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'});
+}));
+if(location.hash==='#fluitex'||location.hash==='#wellpappe') show(location.hash.slice(1));
+
+/* ================= FLUITEX: Karten & Tabelle ================= */
+$('#prodCards').innerHTML = TYPES.map(t=>`
+  <div class="card prod">
+    <span class="thread"><i style="background:${t.color}"></i>${t.thread}</span>
+    <h3>FLUITEX® ${t.id}</h3>
+    <div class="meta">${fmt(t.rated)} mm Wassersäule · Dicken: ${t.thick}${t.aramid?' · auch als AD / AN (4,5 mm)':''}</div>
+  </div>`).join('');
+$('#techBody').innerHTML = SPEC.map(g=>`<tr class="group"><td colspan="7">${g.g}</td></tr>`+g.rows.map(r=>{
+  const t = r[7]?null:TYPES.find(x=>x.rated===r[1]);
+  return `<tr><td><b>FLUITEX® ${r[0]}</b>${t?`<br><span class="thread" style="font-weight:500;font-size:.8rem"><i style="background:${t.color}"></i>${t.thread}</span>`:''}</td><td class="num">${fmt(r[1])} mmWS</td><td class="num">${r[2]}</td><td>${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td></tr>`;
+}).join('')).join('') + `<tr class="group"><td colspan="7">Siloschlauch</td></tr><tr><td><b>Siloschlauch</b><br><span style="font-size:.8rem">Polyester, halbseitig mit gelbem Polyurethan beschichtet</span></td><td>auf Anfrage</td><td class="num">210 g/m</td><td>gemäß Datenblatt</td><td>innen Ø 71 mm · außen Ø 73 mm · Wandstärke ca. 1 mm (weitere Ø auf Anfrage)</td><td colspan="2">gemäß Datenblatt</td></tr>`;
+
+/* ================= FLUITEX: Rechner ================= */
+const SC = {min:50, max:10000, x0:20, x1:680}; // Log-Skala wie Rechenschieber (50 … 10.000 mmWS)
+const sx = v => SC.x0 + (Math.log10(v)-Math.log10(SC.min))/(Math.log10(SC.max)-Math.log10(SC.min))*(SC.x1-SC.x0);
+function scaleSvg(r){
+  const bands = TYPES.map(t=>{const a=sx(Math.max(t.min,SC.min)), b=sx(Math.min(t.max,SC.max));
+    return `<rect x="${a}" y="26" width="${b-a}" height="26" fill="${t.color}"/><text x="${(a+b)/2}" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="${t.text}">${t.id}</text>`;}).join('');
+  const ticks=[50,100,150,250,350,560,800,1000,1400,3000,10000].map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="52" y2="58" stroke="#8a948f"/><text x="${sx(v)}" y="70" font-size="10" text-anchor="middle" fill="#5d6763">${fmt(v)}</text>`).join('');
+  const rc = Math.min(Math.max(r,SC.min),SC.max), mx=sx(rc);
+  return `<svg viewBox="0 0 700 80" role="img" aria-label="Einordnung auf der Gewebeskala"><text x="${SC.x0}" y="14" font-size="10" fill="#5d6763">mmWS bei 400 m³/m²/h (logarithmisch)</text>${bands}${ticks}
+    <path d="M${mx-7} 14 L${mx+7} 14 L${mx} 26 Z" fill="#e4434b"/><line x1="${mx}" x2="${mx}" y1="24" y2="54" stroke="#e4434b" stroke-width="2.5"/></svg>`;
+}
+function calc(){
+  const q = parseFloat($('#qVal').value), p = parseFloat($('#pVal').value);
+  const qm = q*parseFloat($('#qUnit').value), pm = p*parseFloat($('#pUnit').value);
+  const R = $('#result');
+  if(!(qm>0) || !(pm>0)){ R.innerHTML='<div class="empty">Bitte Luftvolumenstrom und Druckverlust (&gt; 0) eingeben.</div>'; return; }
+  const rated = pm*400/qm, t = typeOf(rated);
+  const variants = SPEC.flatMap(g=>g.rows.filter(r=>!r[7]&&r[1]===t.rated).map(r=>({n:r[0],w:r[2],k:r[5],s:r[6],temp:r[3],g:g.g})));
+  let warn='';
+  if(rated<SC.min) warn=`<div class="warn">Der ermittelte Widerstand (${fmtSig(rated)} mmWS) liegt unterhalb des Skalenbereichs des Rechenschiebers. Bitte Rücksprache mit Mühlen Sohn.</div>`;
+  if(rated>SC.max) warn=`<div class="warn">Der ermittelte Widerstand (${fmtSig(rated)} mmWS) liegt oberhalb des Skalenbereichs des Rechenschiebers. Bitte Rücksprache mit Mühlen Sohn.</div>`;
+  R.innerHTML = `
+    <div class="head" style="background:${t.color};color:${t.text}">
+      <div class="lbl">Empfohlener Gewebetyp</div>
+      <div class="type">FLUITEX® ${t.id}</div>
+      <div class="sub">${fmt(t.rated)} mm Wassersäule bei 400 m³/m²/h · ${t.thread}</div>
+    </div>
+    <div class="body">
+      ${warn}
+      <div class="kpis">
+        <div class="kpi"><span>Luftvolumenstrom</span><b>${fmtSig(qm)} m³/m²/h</b></div>
+        <div class="kpi"><span>Druckverlust</span><b>${fmtSig(pm)} mmWS</b></div>
+        <div class="kpi"><span>Widerstand bei 400 m³/m²/h</span><b>${fmtSig(rated)} mmWS</b></div>
+      </div>
+      <div class="scale">${scaleSvg(rated)}</div>
+      <h3>Verfügbare Ausführungen</h3>
+      <div class="tablewrap cmp" style="margin-bottom:18px"><table><thead><tr><th>Produkt</th><th>Gewicht</th><th>Temperatur</th><th>Reißfestigkeit Kette / Schuss</th></tr></thead><tbody>
+        ${variants.map(v=>`<tr><td><b>FLUITEX® ${v.n}</b><br><span style="font-size:.78rem;color:var(--muted)">${v.g.replace('FLUITEX® ','').replace('Dicke¹ ','')}</span></td><td class="num">${v.w}</td><td>${v.temp}</td><td class="num">${v.k} / ${v.s}</td></tr>`).join('')}
+      </tbody></table></div>
+      <h3>Vergleich: Druckverlust aller Typen bei ${fmtSig(qm)} m³/m²/h</h3>
+      <div class="tablewrap cmp"><table><thead><tr><th>Typ</th><th>Kennfaden</th><th>Nennwert</th><th>Druckverlust bei Ihrem Luftvolumenstrom</th></tr></thead><tbody>
+        ${TYPES.map(x=>`<tr class="${x===t?'hit':''}"><td>FLUITEX® ${x.id}</td><td><span class="thread"><i style="background:${x.color}"></i>${x.thread.replace(' Kennfaden','')}</span></td><td class="num">${fmt(x.rated)} mmWS</td><td class="num">${fmtSig(x.rated*qm/400)} mmWS · ${fmtSig(x.rated*qm/400*9.80665)} Pa</td></tr>`).join('')}
+      </tbody></table></div>
+    </div>`;
+}
+['qVal','pVal','qUnit','pUnit'].forEach(id=>$('#'+id).addEventListener('input',calc));
+document.querySelectorAll('.presets').forEach(box=>box.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const inp=$('#'+box.dataset.target); inp.value=b.dataset.v;
+  if(box.dataset.target==='qVal') $('#qUnit').value='1'; else $('#pUnit').value='1';
+  calc();
+}));
+calc();
+
+/* ================= WELLPAPPE ================= */
+$('#beltCards').innerHTML = BELTS.map(b=>`
+  <div class="card prod">
+    <span class="tag">${b.cat}</span>
+    <h3>${b.n}</h3>
+    <div class="meta"><b>${b.pos}</b></div>
+    <ul class="check">${b.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <h4>Vorteile</h4>
+    <ul class="check">${b.adv.map(f=>`<li>${f}</li>`).join('')}</ul>
+  </div>`).join('');
+$('#beltBody').innerHTML = BELT_SPEC.map(g=>`<tr class="group"><td colspan="6">${g.g}</td></tr>`+g.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td></tr>`).join('')).join('');
+function fric(){
+  const z=parseFloat($('#zug').value);
+  if(!(z>0)){ ['lAqua','lFilz','lDiff'].forEach(i=>$('#'+i).textContent='–'); return; }
+  const a=z/0.42, f=z/0.33;
+  $('#lAqua').textContent=fmt(a)+' kg'; $('#lFilz').textContent=fmt(f)+' kg';
+  $('#lDiff').textContent='– '+fmt(f-a)+' kg ('+fmt((1-a/f)*100,0)+' %)';
+}
+$('#zug').addEventListener('input',fric); fric();
+
+/* Offline-Fähigkeit (nur bei Auslieferung über http/https) */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
