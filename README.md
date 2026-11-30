@@ -34,8 +34,8 @@ Die Empfehlung ersetzt keine Prüfung durch Mühlen Sohn.
 ## Struktur
 
 ```
-index.html            App (HTML/CSS/JS, keine externen Abhängigkeiten)
-img/                  Bilder aus den Broschüren
+index.html            App (HTML/CSS/JS, Bilder eingebettet, keine externen Abhängigkeiten)
+Muehlen-Sohn-Produktberater.html  Einzeldatei-Version ohne PDF-Links
 docs/                 Broschüren als PDF
 manifest.webmanifest  App-Manifest (Home-Bildschirm)
 sw.js                 Offline-Cache
