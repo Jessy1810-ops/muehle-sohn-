@@ -60,6 +60,45 @@ button,select,input{font:inherit}
 .subnav .wrap{display:flex;gap:4px;min-height:44px;align-items:center}
 .subnav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .subnav a:hover{color:var(--green);background:var(--green-lt)}
+
+/* ---------- Unterleiste: einzeilig, seitlich wischbar ---------- */
+.subnav{position:relative;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.subnav .wrap{flex-wrap:nowrap!important;width:max-content;min-width:100%;min-height:40px!important;gap:2px}
+.subnav a{flex:0 0 auto;padding:6px 12px;border-radius:999px}
+.subnav a.on{background:var(--green);color:#fff}
+.subwrap{position:relative}
+.subwrap::after{content:"";position:absolute;top:1px;right:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)}
+@media (max-width:640px){
+  .topbar .wrap{min-height:50px;gap:8px;flex-wrap:nowrap;padding:0 12px}
+  .topbar .brand .bname,.home .hl{display:none}
+  .topbar .brand svg{width:30px;height:30px}
+  .home{padding:6px 4px;font-size:1rem}
+  .tabs{padding:3px;gap:3px}
+  .tab{padding:7px 12px;font-size:.85rem}
+  .subnav .wrap{padding:0 12px;min-height:38px!important}
+  .subnav a{font-size:.82rem;padding:5px 10px}
+}
+
+/* ---------- Kalkulation ---------- */
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#f-kalk .inrow select{min-width:0;width:100%}
+#f-kalk .inrow input{width:100%}
+.kgrid .field{margin-bottom:16px}
+.resetbtn{all:unset;cursor:pointer;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:1.1rem;display:flex;align-items:center}
+.resetbtn:hover{color:var(--green);border-color:var(--green)}
+.resetbtn.vis{color:#fff;background:#e08a00;border-color:#e08a00}
+.chk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:.92rem;margin:4px 0 12px}
+.chk input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
+.chk input[type=number]{padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;font:inherit}
+.more summary{cursor:pointer;color:var(--green);font-weight:700;font-size:.9rem}
+.manual{display:inline-block;background:#fff4e5;color:#7a4b00;border:1px solid #f3c98b;border-radius:6px;font-size:.72rem;font-weight:700;padding:1px 6px;margin-left:6px}
+.krow td{padding:8px 10px}
+.krow td:last-child{text-align:right;white-space:nowrap}
+.krow tr.sum td{font-weight:800;background:var(--green-lt)}
+.krow table{min-width:0}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.big2 .kpi b{font-size:1.5rem}
+@media (max-width:480px){.big2{grid-template-columns:1fr}}
 .panel{display:none}
 .panel.active{display:block}
 
@@ -208,20 +247,20 @@ td.num{white-space:nowrap}
     <div class="wrap">
       <div class="brand">
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#00843d"/><path d="M10 10l20 20M30 10L10 30" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
-        Mühlen Sohn
+        <span class="bname">Mühlen Sohn</span>
       </div>
-      <button class="home" id="homeBtn" title="Zur Branchenauswahl">⟵ Auswahl</button>
+      <button class="home" id="homeBtn" title="Zur Branchenauswahl">⟵ <span class="hl">Auswahl</span></button>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-tab="fluitex" aria-selected="false">FLUITEX®</button>
         <button class="tab" role="tab" data-tab="wellpappe" aria-selected="false">Wellpappengurte</button>
       </div>
     </div>
-    <nav class="subnav" id="subnav-fluitex" hidden><div class="wrap">
-      <a href="#f-ueberblick">Überblick</a><a href="#f-rechner">Luftdurchlässigkeitsrechner</a><a href="#f-produkte">Produktpalette</a><a href="#f-technik">Technische Daten</a><a href="#f-vorteile">Vorteile</a><a href="#f-tests">Testergebnisse</a><a href="#f-kontakt">Broschüre &amp; Kontakt</a>
-    </div></nav>
-    <nav class="subnav" id="subnav-wellpappe" hidden><div class="wrap">
+    <div class="subwrap" id="sw-fluitex" hidden><nav class="subnav" id="subnav-fluitex"><div class="wrap">
+      <a href="#f-ueberblick">Überblick</a><a href="#f-rechner">Luftdurchlässigkeitsrechner</a><a href="#f-kalk">Kalkulation</a><a href="#f-produkte">Produktpalette</a><a href="#f-technik">Technische Daten</a><a href="#f-vorteile">Vorteile</a><a href="#f-tests">Testergebnisse</a><a href="#f-kontakt">Broschüre &amp; Kontakt</a>
+    </div></nav></div>
+    <div class="subwrap" id="sw-wellpappe" hidden><nav class="subnav" id="subnav-wellpappe"><div class="wrap">
       <a href="#w-ueberblick">Überblick</a><a href="#w-vper">V-PER (neu)</a><a href="#w-produkte">Produktpalette</a><a href="#w-technik">Technische Daten</a><a href="#w-zubehoer">Zubehör</a><a href="#w-studien">Studien</a><a href="#w-reibung">Reibung &amp; Belastung</a><a href="#w-kontakt">Service &amp; Kontakt</a>
-    </div></nav>
+    </div></nav></div>
   </div>
 
   <!-- ================= FLUITEX ================= -->
@@ -313,6 +352,61 @@ td.num{white-space:nowrap}
           <div class="result" id="result" aria-live="polite"></div>
         </div>
         <p class="foot">Berechnungsgrundlage: Der Druckverlust verhält sich proportional zum Luftvolumenstrom (wie auf dem Rechenschieber: beide Skalen logarithmisch mit gleicher Teilung). Widerstand bei 400&nbsp;m³/m²/h = Druckverlust × 400 / Luftvolumenstrom. Bereichsgrenzen der Gewebetypen abgelesen von der Farbskala des Rechenschiebers (ca. 1.400 / 1.000 / 560 / 250&nbsp;mmWS). Die Empfehlung ersetzt keine Prüfung durch Mühlen Sohn; Toleranzen und weitere technische Daten siehe Datenblatt.</p>
+      </div>
+    </section>
+
+    <!-- KALKULATION -->
+    <section class="block alt" id="f-kalk">
+      <div class="wrap">
+        <div class="eyebrow">Preisberechnung · nach Kalkulationstabelle Vers. 6.5</div>
+        <h2>Kalkulation Zuschnitte</h2>
+        <p class="lead">Maße in Meter eintragen, Gewebe und Fertigungsart wählen. Basispreis und Zuschlag sind vorausgefüllt und können jederzeit von Hand geändert werden.<br><b>Stückpreis = Materialverbrauch (m²) × Basis €/m² + Zuschlag</b></p>
+        <div class="calc">
+          <div class="card">
+            <div class="kgrid">
+              <div class="field"><label for="kL">Länge (m)</label><div class="inrow"><input id="kL" type="number" inputmode="decimal" min="0" step="any" placeholder="z. B. 1,2"></div></div>
+              <div class="field"><label for="kB">Breite (m)</label><div class="inrow"><input id="kB" type="number" inputmode="decimal" min="0" step="any" placeholder="z. B. 0,25"></div></div>
+            </div>
+            <div class="field"><label for="kGewebe">Gewebe</label><div class="inrow"><select id="kGewebe" style="max-width:none;flex:1"></select></div></div>
+            <div class="field"><label for="kListe">Preisliste</label><div class="inrow"><select id="kListe" style="max-width:none;flex:1"><option value="2">neu 2023</option><option value="1">alt 2022</option><option value="0">älter 2021</option></select></div></div>
+            <div class="field">
+              <label for="kBasis">Basispreis (€/m²) – manuell änderbar</label>
+              <div class="inrow"><input id="kBasis" type="number" inputmode="decimal" min="0" step="any"><button type="button" class="resetbtn" id="kBasisReset" title="Auf Listenpreis zurücksetzen">↺</button></div>
+              <div class="hint" id="kBasisHint"></div>
+            </div>
+            <div class="field"><label for="kArt">Fertigungsart</label><div class="inrow"><select id="kArt" style="max-width:none;flex:1"></select></div></div>
+            <div class="field">
+              <label for="kZuschlag">Fertigungszuschlag (€/Stück, vor Rabatt)</label>
+              <div class="inrow"><input id="kZuschlag" type="number" inputmode="decimal" min="0" step="any"><button type="button" class="resetbtn" id="kZuschlagReset" title="Auf Listenwert zurücksetzen">↺</button></div>
+            </div>
+            <div class="kgrid">
+              <div class="field"><label for="kAnzahl">Anzahl Stücke</label><div class="inrow"><input id="kAnzahl" type="number" inputmode="numeric" min="1" step="1" value="1"></div></div>
+              <div class="field"><label for="kRabatt">Rabatt auf Zuschlag (%)</label><div class="inrow"><input id="kRabatt" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></div><div class="hint" id="kRabattHint"></div></div>
+            </div>
+            <label class="chk"><input type="checkbox" id="kZZ" checked> Zeichnungszuschlag (einmalig) <input id="kZZwert" type="number" inputmode="decimal" min="0" step="any" value="75.32" style="width:90px"> €</label>
+            <details class="more"><summary>Weitere Optionen</summary>
+              <div class="field" style="margin-top:10px"><label for="kKurs">Umrechnungskurs € → US-Dollar</label><div class="inrow"><input id="kKurs" type="number" inputmode="decimal" min="0" step="any" value="1.1"></div></div>
+              <button type="button" class="btn ghost" id="kAllReset" style="padding:8px 12px">Alle manuellen Preise zurücksetzen</button>
+            </details>
+          </div>
+          <div class="result" id="kResult" aria-live="polite"></div>
+        </div>
+        <div class="grid2" style="margin-top:22px">
+          <div class="card">
+            <h3>Rückwärtsrechnung</h3>
+            <p class="hint" style="margin-top:0">Welcher m²-Preis ergibt sich aus einem bekannten Stückpreis? Materialverbrauch wird aus den Maßen oben übernommen.</p>
+            <div class="kgrid">
+              <div class="field"><label for="kRueckPreis">Preis pro Stück (€)</label><div class="inrow"><input id="kRueckPreis" type="number" inputmode="decimal" min="0" step="any"></div></div>
+              <div class="kpi"><span>Ergibt</span><b id="kRueckErg">–</b></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Mögliche Rabattierungen auf Fertigungszuschläge</h3>
+            <div class="tablewrap" style="border:0"><table style="min-width:0" id="kRabattTab"></table></div>
+            <p class="hint">Der Rabatt wird anhand der Stückzahl automatisch vorgeschlagen und kann von Hand überschrieben werden.</p>
+          </div>
+        </div>
+        <p class="foot">Grundlage: Kalkulationstabelle Vers. 6.5 (Tabelle1). Manuell geänderte Basispreise werden nur auf diesem Gerät gespeichert.</p>
       </div>
     </section>
 
@@ -587,6 +681,7 @@ td.num{white-space:nowrap}
   </main>
 </div>
 
+<div style="text-align:center;font-size:.7rem;color:#8a948f;padding:10px">App-Version 6 · 01.12.2026</div>
 <script>
 /* ================= DATEN (aus den Broschüren) ================= */
 const TYPES = [ // Reihenfolge: Bereichsgrenzen vom Rechenschieber (mmWS bei 400 m³/m²/h)
@@ -636,7 +731,7 @@ function show(tab){
   $('#start').style.display='none'; $('#app').style.display='block';
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===tab));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+tab));
-  $('#subnav-fluitex').hidden = tab!=='fluitex'; $('#subnav-wellpappe').hidden = tab!=='wellpappe';
+  $('#sw-fluitex').hidden = tab!=='fluitex'; $('#sw-wellpappe').hidden = tab!=='wellpappe';
   try{ localStorage.setItem('ms-last', tab); }catch(e){}
   if(location.hash.slice(1)!==tab) history.replaceState(null,'','#'+tab);
   window.scrollTo(0,0);
@@ -652,6 +747,20 @@ document.querySelectorAll('.subnav a').forEach(a=>a.addEventListener('click',e=>
 }));
 if(location.hash==='#fluitex'||location.hash==='#wellpappe') show(location.hash.slice(1));
 
+
+/* Aktiven Abschnitt in der Unterleiste hervorheben */
+function markActive(){
+  const nav=document.querySelector('.subwrap:not([hidden]) .subnav'); if(!nav) return;
+  const off=document.querySelector('.topbar').offsetHeight+20; let cur=null;
+  nav.querySelectorAll('a').forEach(a=>{const el=document.querySelector(a.getAttribute('href')); if(el && el.getBoundingClientRect().top-off<=0) cur=a;});
+  if(!cur) cur=nav.querySelector('a');
+  if(!cur.classList.contains('on')){
+    nav.querySelectorAll('a.on').forEach(a=>a.classList.remove('on')); cur.classList.add('on');
+    nav.scrollTo({left:cur.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'});
+  }
+}
+let _t; window.addEventListener('scroll',()=>{clearTimeout(_t);_t=setTimeout(markActive,60);},{passive:true});
+document.querySelectorAll('.tab,[data-open]').forEach(b=>b.addEventListener('click',()=>setTimeout(markActive,50)));
 /* ================= FLUITEX: Karten & Tabelle ================= */
 $('#prodCards').innerHTML = TYPES.map(t=>`
   <div class="card prod">
@@ -717,6 +826,121 @@ document.querySelectorAll('.presets').forEach(box=>box.addEventListener('click',
   calc();
 }));
 calc();
+
+
+/* ================= FLUITEX: Kalkulation (Kalkulationstabelle Vers. 6.5) ================= */
+// Basis €/m²: [älter 2021, alt 2022, neu 2023]
+const KPREISE = [
+  ['E 150/3',[32.74,34.7,36.4]],['E 150/5',[43.08,45.6,47.9]],['E 350/4',[35.89,38,39.9]],['E 350/5',[37.63,39.9,41.9]],
+  ['E 350/6',[46.85,49.6,52.1]],['E 350/8',[57.8,61.2,64.3]],['E 800/4',[35.96,38.1,40]],['E 800/5',[40.41,42.8,44.9]],
+  ['E 800/6',[49.51,52.4,55]],['E 800/8',[69.88,74,77.7]],['E 1200/4',[37.72,39.9,41.9]],['E 1200/5',[57.6,61,64.1]],
+  ['E 1200/6',[55.58,58.9,61.9]],['E 1600/4',[39,41.3,43.4]],['E 1600/5',[43.56,46.1,48.4]],
+  ['AD 350',[null,null,202.6]],['AD 800',[null,null,240.1]],['AD 350/5',[178.74,191.1,200.7]],['AD 800/4',[171.93,183.8,193]],
+  ['AD 800/5',[210.42,224.9,236.2]],['AN 350/4',[200.86,214.7,225.4]],['AN 350/5',[184.81,197.6,207.5]],
+  ['AN 800/4',[248.61,265.8,279.1]],['AN 800/5',[218.71,233.8,245.5]],
+];
+const KARTEN = [
+  ['Zuschnitt / Kreis / Rechteck','FZ220 · FZ230 · FZ270',169.67],
+  ['Zuschnitt inkl. Nähen','FZ240',367.77],
+  ['Zuschnitt zzgl. Abdichtung E','FZ260E',268.24],
+  ['Zuschnitt zzgl. Abdichtung AN','FZ260AN',357.75],
+  ['Konus','FZ251',194.21],
+  ['Konus zzgl. Abdichtung','FZ252',224.82],
+];
+const KRABATT = [[1,0],[3,9],[6,15],[10,20],[20,28],[30,35]]; // ab Teilezahl → % auf Fertigungszuschläge
+const LISTEN = ['älter 2021','alt 2022','neu 2023'];
+const eur = v => isFinite(v) ? v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €' : '–';
+const usd = v => isFinite(v) ? v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $' : '–';
+const m2f = v => isFinite(v) ? v.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:4})+' m²' : '–';
+const num = id => { const v=parseFloat(String($('#'+id).value).replace(',','.')); return isFinite(v)?v:NaN; };
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem('ms-kalk')||'{}'); }catch(e){ return {}; } },
+  set(o){ try{ localStorage.setItem('ms-kalk',JSON.stringify(o)); }catch(e){} }
+};
+let kManual = store.get(); // { basis:{'E 350/5|2':41.5}, zuschlag:{'0':170} }
+kManual.basis = kManual.basis||{}; kManual.zuschlag = kManual.zuschlag||{};
+
+$('#kGewebe').innerHTML = KPREISE.map((g,i)=>`<option value="${i}">FLUITEX® ${g[0]}</option>`).join('');
+$('#kGewebe').value = String(KPREISE.findIndex(g=>g[0]==='E 350/5'));
+$('#kArt').innerHTML = KARTEN.map((a,i)=>`<option value="${i}">${a[0]} (${a[1]})</option>`).join('');
+$('#kRabattTab').innerHTML = '<thead><tr><th>Teilezahl</th>'+KRABATT.map(r=>`<th>ab ${r[0]}</th>`).join('')+'</tr></thead><tbody><tr><td><b>Rabatt</b></td>'+KRABATT.map(r=>`<td>${r[1]} %</td>`).join('')+'</tr></tbody>';
+
+const listPrice = () => KPREISE[+$('#kGewebe').value][1][+$('#kListe').value];
+const bKey = () => KPREISE[+$('#kGewebe').value][0]+'|'+$('#kListe').value;
+function fillBasis(){
+  const k=bKey(), lp=listPrice();
+  $('#kBasis').value = k in kManual.basis ? kManual.basis[k] : (lp ?? '');
+  $('#kBasisHint').innerHTML = lp==null ? `Für diese Preisliste ist kein Listenpreis hinterlegt – bitte manuell eintragen.` : `Listenpreis ${LISTEN[+$('#kListe').value]}: ${eur(lp)}/m²`;
+}
+function fillZuschlag(){ const i=$('#kArt').value; $('#kZuschlag').value = i in kManual.zuschlag ? kManual.zuschlag[i] : KARTEN[i][2]; }
+let rabattManuell=false;
+function autoRabatt(){ const n=Math.max(1,Math.floor(num('kAnzahl')||1)); let r=0; KRABATT.forEach(x=>{ if(n>=x[0]) r=x[1]; }); return r; }
+
+function kalk(){
+  const L=num('kL'), B=num('kB'), basis=num('kBasis'), zBase=num('kZuschlag'), n=Math.max(1,Math.floor(num('kAnzahl')||1));
+  if(!rabattManuell) $('#kRabatt').value = autoRabatt();
+  const rab=num('kRabatt')||0, kurs=num('kKurs');
+  const zzOn=$('#kZZ').checked, zz=zzOn?(num('kZZwert')||0):0;
+  const lp=listPrice(), basisManual = isFinite(basis) && basis!==lp, zManual = isFinite(zBase) && zBase!==KARTEN[$('#kArt').value][2];
+  $('#kBasisReset').classList.toggle('vis',basisManual); $('#kZuschlagReset').classList.toggle('vis',zManual);
+  $('#kRabattHint').textContent = rabattManuell ? `manuell · Vorschlag: ${autoRabatt()} %` : 'automatisch nach Stückzahl';
+  const R=$('#kResult'); const g=KPREISE[+$('#kGewebe').value][0], art=KARTEN[+$('#kArt').value];
+  if(!(L>0)||!(B>0)){ R.innerHTML='<div class="empty">Bitte Länge und Breite in Meter eintragen.</div>'; rueck(NaN); return; }
+  if(!(basis>=0)){ R.innerHTML='<div class="empty">Bitte einen Basispreis (€/m²) eintragen.</div>'; rueck(L*B); return; }
+  const m2=L*B, z=(isFinite(zBase)?zBase:0)*(1-rab/100);
+  const stk = m2*basis + z;                 // Materialverbrauch × Basis €/m² + Zuschlag = 1 Stückpreis
+  const m2Preis = stk/m2;                   // m²-Preis ohne Zeichnungszuschlag
+  const ges = stk*n, gesZZ = ges+zz, m2ges=m2*n, m2PreisZZ = gesZZ/m2ges;
+  R.innerHTML = `
+    <div class="head">
+      <div class="lbl">FLUITEX® ${g} · ${art[0]}</div>
+      <div class="type">${eur(m2Preis)}<span style="font-size:.45em;font-weight:700"> /m²</span></div>
+      <div class="sub">m²-Preis ohne Zeichnungszuschlag</div>
+    </div>
+    <div class="body">
+      <div class="big2">
+        <div class="kpi"><span>Materialverbrauch pro Stück</span><b>${m2f(m2)}</b></div>
+        <div class="kpi"><span>Endpreis pro Stück</span><b>${eur(stk)}</b></div>
+      </div>
+      <div class="tablewrap krow"><table><tbody>
+        <tr><td>Materialverbrauch (pro Stück): ${fmt(L,3)} m × ${fmt(B,3)} m</td><td>${m2f(m2)}</td></tr>
+        <tr><td>× Basispreis${basisManual?'<span class="manual">manuell</span>':''}</td><td>${eur(basis)}/m²</td></tr>
+        <tr><td>= Materialkosten</td><td>${eur(m2*basis)}</td></tr>
+        <tr><td>+ Fertigungszuschlag ${art[1]}${zManual?'<span class="manual">manuell</span>':''}${rab?` (${eur(zBase)} – ${fmt(rab,1)} %)`:''}</td><td>${eur(z)}</td></tr>
+        <tr class="sum"><td>= Endpreis pro Stück</td><td>${eur(stk)}</td></tr>
+        <tr class="sum"><td>m²-Preis ohne Zeichnungszuschlag</td><td>${eur(m2Preis)}/m²</td></tr>
+        <tr><td>Anzahl Stücke</td><td>${fmt(n)} St.</td></tr>
+        <tr><td>Materialverbrauch gesamt</td><td>${m2f(m2ges)}</td></tr>
+        <tr><td>Gesamtpreis ohne Zeichnungszuschlag</td><td>${eur(ges)}</td></tr>
+        ${zzOn?`<tr><td>+ Zeichnungszuschlag (einmalig)</td><td>${eur(zz)}</td></tr>
+        <tr class="sum"><td>Gesamtpreis mit Zeichnungszuschlag</td><td>${eur(gesZZ)}</td></tr>
+        <tr><td>m²-Preis mit Zeichnungszuschlag</td><td>${eur(m2PreisZZ)}/m²</td></tr>`:''}
+      </tbody></table></div>
+      ${kurs>0?`<details class="more" style="margin-top:14px"><summary>In US-Dollar (Kurs ${fmt(kurs,4)})</summary>
+        <div class="tablewrap krow" style="margin-top:8px"><table><tbody>
+          <tr><td>Endpreis pro Stück</td><td>${usd(stk*kurs)}</td></tr>
+          <tr><td>m²-Preis ohne Zeichnungszuschlag</td><td>${usd(m2Preis*kurs)}/m²</td></tr>
+          <tr><td>Gesamtpreis ohne Zeichnungszuschlag</td><td>${usd(ges*kurs)}</td></tr>
+          ${zzOn?`<tr><td>Gesamtpreis mit Zeichnungszuschlag</td><td>${usd(gesZZ*kurs)}</td></tr><tr><td>m²-Preis mit Zeichnungszuschlag</td><td>${usd(m2PreisZZ*kurs)}/m²</td></tr>`:''}
+        </tbody></table></div></details>`:''}
+    </div>`;
+  rueck(m2);
+}
+function rueck(m2){ const p=num('kRueckPreis'); $('#kRueckErg').textContent = (p>0&&m2>0) ? eur(p/m2)+'/m²' : '–'; }
+
+$('#kGewebe').addEventListener('change',()=>{fillBasis();kalk();});
+$('#kListe').addEventListener('change',()=>{fillBasis();kalk();});
+$('#kArt').addEventListener('change',()=>{fillZuschlag();kalk();});
+$('#kBasis').addEventListener('input',()=>{ const v=num('kBasis'); if(isFinite(v)&&v!==listPrice()) kManual.basis[bKey()]=v; else delete kManual.basis[bKey()]; store.set(kManual); kalk(); });
+$('#kZuschlag').addEventListener('input',()=>{ const i=$('#kArt').value, v=num('kZuschlag'); if(isFinite(v)&&v!==KARTEN[i][2]) kManual.zuschlag[i]=v; else delete kManual.zuschlag[i]; store.set(kManual); kalk(); });
+$('#kBasisReset').addEventListener('click',()=>{ delete kManual.basis[bKey()]; store.set(kManual); fillBasis(); kalk(); });
+$('#kZuschlagReset').addEventListener('click',()=>{ delete kManual.zuschlag[$('#kArt').value]; store.set(kManual); fillZuschlag(); kalk(); });
+$('#kAllReset').addEventListener('click',()=>{ kManual={basis:{},zuschlag:{}}; store.set(kManual); rabattManuell=false; fillBasis(); fillZuschlag(); kalk(); });
+$('#kRabatt').addEventListener('input',()=>{ rabattManuell = $('#kRabatt').value!=='' ; kalk(); });
+$('#kAnzahl').addEventListener('input',kalk);
+['kL','kB','kKurs','kZZwert','kRueckPreis'].forEach(id=>$('#'+id).addEventListener('input',kalk));
+$('#kZZ').addEventListener('change',kalk);
+fillBasis(); fillZuschlag(); kalk();
 
 /* ================= WELLPAPPE ================= */
 $('#beltCards').innerHTML = BELTS.map(b=>`

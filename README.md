@@ -2,7 +2,7 @@
 
 Präsentations-App für Kundentermine vor Ort mit zwei Bereichen:
 
-- **FLUITEX® Fluidisiergewebe** – Überblick, Luftdurchlässigkeitsrechner, Produktpalette, technische Daten, Vorteile, Testergebnisse
+- **FLUITEX® Fluidisiergewebe** – Überblick, Luftdurchlässigkeitsrechner, Kalkulation Zuschnitte (nach Kalkulationstabelle Vers. 6.5), Produktpalette, technische Daten, Vorteile, Testergebnisse
 - **Wellpappengurte** – Überblick, V-PER (neue Obergurt-Generation), Produktpalette, technische Daten, Zubehör, Studien, Belastungsrechner, Service
 
 Beim Öffnen wählt man die Branche; danach kann über die Reiter oben gewechselt werden.

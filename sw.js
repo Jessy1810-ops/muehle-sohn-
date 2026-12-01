@@ -1,6 +1,6 @@
 // Offline-Cache – "Netz zuerst": Es wird immer die neueste Version geladen,
 // der Cache dient nur als Rückfall, wenn keine Verbindung besteht.
-const CACHE = 'ms-app-v5';
+const CACHE = 'ms-app-v6';
 const FILES = ['./','./index.html','./manifest.webmanifest','./icon.svg',
   './docs/Fluitex.pdf','./docs/Wellpappe.pdf','./docs/V-PER.pdf'];
 self.addEventListener('install', e => {
