@@ -1,8 +1,8 @@
 // Offline-Cache – "Netz zuerst": Es wird immer die neueste Version geladen,
 // der Cache dient nur als Rückfall, wenn keine Verbindung besteht.
-const CACHE = 'ms-app-v6';
+const CACHE = 'ms-app-v9';
 const FILES = ['./','./index.html','./manifest.webmanifest','./icon.svg',
-  './docs/Fluitex.pdf','./docs/Wellpappe.pdf','./docs/V-PER.pdf'];
+  './docs/Fluitex.pdf','./docs/Wellpappe.pdf','./docs/V-PER.pdf','./vendor/three.min.js'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, {cache:'reload'})).catch(() => {})))));
