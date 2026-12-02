@@ -217,6 +217,87 @@ button,select,input{font:inherit}
 .g3-photo img{border-radius:14px;width:100%}
 .g3-photo figcaption{font-size:.78rem;color:#9fbcae;margin-top:6px}
 
+/* ---------- Gurt-Berater ---------- */
+.bq{margin-bottom:18px}
+.bql{font-weight:800;font-size:.92rem;margin-bottom:8px}
+.bql span{font-weight:500;color:var(--muted);font-size:.82rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{all:unset;cursor:pointer;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.88rem;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.chk-list{display:grid;gap:8px}
+.chk-list label{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;cursor:pointer;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.chk-list input{width:19px;height:19px;accent-color:var(--green);flex:0 0 auto;margin-top:1px}
+.chk-list label:has(input:checked){border-color:var(--green);background:var(--green-lt)}
+.br-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#brResult .chip{background:var(--green);color:#fff}
+#brResult .chip:hover{background:var(--green-dk)}
+.br-alt{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:4px}
+.br-bar{display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:10px;align-items:center}
+.br-bar span{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.br-bar i{display:block;height:100%;background:#3fa56b;border-radius:4px}
+.br-alt small{color:var(--muted)}
+.br-link{all:unset;cursor:pointer;color:var(--green);font-weight:700;font-size:.85rem;justify-self:start}
+
+/* ---------- Bericht ---------- */
+.rpbtn{all:unset;cursor:pointer;position:relative;display:flex;align-items:center;gap:6px;font-weight:700;font-size:.88rem;color:var(--green);border:1.5px solid var(--green);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.rpbtn:hover{background:var(--green-lt)}
+.rpbtn svg{width:18px;height:18px}
+.rpbadge{position:absolute;top:-8px;right:-8px;background:#e4434b;color:#fff;font-size:.7rem;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+@media (max-width:640px){.rpbtn .rpl{display:none}.rpbtn{padding:7px 9px}}
+.rp-add{all:unset;cursor:pointer;align-self:flex-start;margin-top:10px;font-size:.8rem;font-weight:800;color:var(--green);border:1.5px dashed var(--green);padding:5px 10px;border-radius:8px}
+.rp-add:hover{background:var(--green-lt)}
+.rp-addrow{margin-top:14px;display:flex;justify-content:flex-end}
+.rp-addrow .rp-add{font-size:.85rem;padding:8px 12px;border-style:solid;background:var(--green-lt)}
+.rp-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+.rp{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:61;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+body.rp-open{overflow:hidden}
+.rp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--green);color:#fff}
+.rp-head h2{margin:0;font-size:1.2rem;color:#fff}
+.rp-x{all:unset;cursor:pointer;font-size:1.3rem;padding:4px 8px;border-radius:8px}
+.rp-x:hover{background:rgba(255,255,255,.15)}
+.rp-body{flex:1;overflow-y:auto;padding:16px 18px;-webkit-overflow-scrolling:touch}
+.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;margin-bottom:16px}
+@media (max-width:420px){.rp-grid{grid-template-columns:minmax(0,1fr)}}
+.rp label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.rp input,.rp select,.rp textarea{font:inherit;font-size:.95rem;color:var(--ink);padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fff;width:100%;min-width:0}
+.rp input:focus,.rp select:focus,.rp textarea:focus{outline:none;border-color:var(--green)}
+.rp-full{margin-bottom:12px}
+.rp h3{font-size:.95rem;margin:4px 0 8px}
+.rp-item{display:flex;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}
+.rp-item ul{margin:4px 0 0;padding-left:18px;font-size:.85rem;color:var(--muted)}
+.rp-cat{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:800;color:var(--green-dk);background:var(--green-lt);padding:1px 6px;border-radius:5px}
+.rp-del{all:unset;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:6px;align-self:flex-start}
+.rp-del:hover{color:#e4434b;background:#fdecec}
+.rp-empty{color:var(--muted);font-size:.9rem;padding:8px 0}
+.rp-hint{font-size:.78rem;color:var(--muted);margin:6px 0 14px}
+.rp-foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#fff}
+.rp-foot .btn{padding:10px 14px;font-size:.9rem}
+.rp-new{margin-left:auto;color:#b3261e!important;border-color:#e6b4b0!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1d2321;color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#rpPrint{display:none}
+@media print{
+  body.print-report > *:not(#rpPrint){display:none!important}
+  body.print-report{background:#fff!important}
+  body.print-report #rpPrint{display:block!important;color:#000;font-size:11pt}
+  @page{margin:16mm}
+}
+#rpPrint .pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #00843d;padding-bottom:8px;margin-bottom:14px}
+#rpPrint .pr-brand{font-weight:900;letter-spacing:.1em;color:#00843d;font-size:14pt}
+#rpPrint .pr-sub{font-size:8pt;color:#555}
+#rpPrint h1{font-size:18pt;margin:0;text-transform:uppercase}
+#rpPrint h2{font-size:12pt;margin:16px 0 6px;color:#00843d;text-transform:uppercase}
+#rpPrint h3{font-size:10.5pt;margin:0 0 4px}
+#rpPrint h3 small{font-weight:600;color:#555}
+#rpPrint .pr-meta{border-collapse:collapse;min-width:0;width:100%;font-size:10pt}
+#rpPrint .pr-meta th{text-align:left;width:34%;color:#555;font-weight:600;padding:3px 0;border-bottom:1px solid #ddd;background:none;text-transform:none;letter-spacing:0}
+#rpPrint .pr-meta td{padding:3px 0;border-bottom:1px solid #ddd}
+#rpPrint .pr-item{border:1px solid #ccc;border-radius:6px;padding:8px 10px;margin-bottom:8px;break-inside:avoid}
+#rpPrint .pr-item ul{margin:0;padding-left:18px}
+#rpPrint .pr-pre{white-space:pre-wrap}
+#rpPrint .pr-foot{margin-top:20px;font-size:8pt;color:#666;border-top:1px solid #ddd;padding-top:6px}
+
 .panel{display:none}
 .panel.active{display:block}
 
@@ -372,12 +453,13 @@ td.num{white-space:nowrap}
         <button class="tab" role="tab" data-tab="fluitex" aria-selected="false">FLUITEX®</button>
         <button class="tab" role="tab" data-tab="wellpappe" aria-selected="false">Wellpappengurte</button>
       </div>
+      <button type="button" class="rpbtn" id="rpBtn" title="Besuchsbericht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span class="rpl">Bericht</span><span class="rpbadge" id="rpBadge" hidden>0</span></button>
     </div>
     <div class="subwrap" id="sw-fluitex" hidden><nav class="subnav" id="subnav-fluitex"><div class="wrap">
       <a href="#f-ueberblick">Überblick</a><a href="#f-rechner">Luftdurchlässigkeitsrechner</a><a href="#f-kalk">Kalkulation</a><a href="#f-produkte">Produktpalette</a><a href="#f-technik">Technische Daten</a><a href="#f-vorteile">Vorteile</a><a href="#f-tests">Testergebnisse</a><a href="#f-kontakt">Broschüre &amp; Kontakt</a>
     </div></nav></div>
     <div class="subwrap" id="sw-wellpappe" hidden><nav class="subnav" id="subnav-wellpappe"><div class="wrap">
-      <a href="#w-ueberblick">Überblick</a><a href="#w-anlage">Anlage</a><a href="#w-3d">3D-Gurte</a><a href="#w-vper">V-PER (neu)</a><a href="#w-produkte">Produktpalette</a><a href="#w-technik">Technische Daten</a><a href="#w-zubehoer">Zubehör</a><a href="#w-studien">Studien</a><a href="#w-reibung">Reibung &amp; Belastung</a><a href="#w-kontakt">Service &amp; Kontakt</a>
+      <a href="#w-ueberblick">Überblick</a><a href="#w-berater">Gurt-Berater</a><a href="#w-anlage">Anlage</a><a href="#w-3d">3D-Gurte</a><a href="#w-vper">V-PER (neu)</a><a href="#w-produkte">Produktpalette</a><a href="#w-technik">Technische Daten</a><a href="#w-zubehoer">Zubehör</a><a href="#w-studien">Studien</a><a href="#w-reibung">Reibung &amp; Belastung</a><a href="#w-kontakt">Service &amp; Kontakt</a>
     </div></nav></div>
   </div>
 
@@ -673,6 +755,79 @@ td.num{white-space:nowrap}
       </div>
     </section>
 
+    <!-- GURT-BERATER -->
+    <section class="block alt" id="w-berater">
+      <div class="wrap">
+        <div class="eyebrow">Auswahlhilfe</div>
+        <h2>Gurt-Berater</h2>
+        <p class="lead">Ein paar Fragen zur Anlage beantworten – der Berater schlägt den passenden Mühlen-Sohn-Gurt vor und begründet die Empfehlung mit den Angaben aus Broschüre und Flyer.</p>
+        <div class="calc">
+          <div class="card" id="brForm">
+            <div class="bq">
+              <div class="bql">1. Einsatzposition</div>
+              <div class="seg" data-q="pos">
+                <button type="button" data-v="ober" aria-pressed="true">Obergurt</button>
+                <button type="button" data-v="unter" aria-pressed="false">Untergurt</button>
+              </div>
+            </div>
+            <div data-show="ober">
+              <div class="bq">
+                <div class="bql">2. Produktionsgeschwindigkeit</div>
+                <div class="seg" data-q="speed">
+                  <button type="button" data-v="std" aria-pressed="true">Standard</button>
+                  <button type="button" data-v="hoch" aria-pressed="false">Hoch</button>
+                  <button type="button" data-v="max" aria-pressed="false">Maximal</button>
+                </div>
+              </div>
+              <div class="bq">
+                <div class="bql">3. Wellpappe / Produktmix</div>
+                <div class="seg" data-q="pappe">
+                  <button type="button" data-v="mix" aria-pressed="true">Gemischt</button>
+                  <button type="button" data-v="fein" aria-pressed="false">Fein-/Feinstwelle</button>
+                  <button type="button" data-v="schwer" aria-pressed="false">Schwer, Doppel-/Dreifachwelle</button>
+                </div>
+              </div>
+              <div class="bq">
+                <div class="bql">4. Was ist dem Kunden wichtig? <span>(mehrere möglich)</span></div>
+                <div class="chk-list" data-q="ziele">
+                  <label><input type="checkbox" value="planlage"> Planlage / weniger gewölbte Pappe</label>
+                  <label><input type="checkbox" value="vibration"> Ruhiger Lauf / weniger Vibrationen</label>
+                  <label><input type="checkbox" value="feuchte"> Feuchtigkeitsmanagement / Trocknung</label>
+                  <label><input type="checkbox" value="rand"> Randverschleiß (wechselnde Papierbreiten, hohe Heizplattentemperatur)</label>
+                </div>
+              </div>
+            </div>
+            <div data-show="unter" hidden>
+              <div class="bq">
+                <div class="bql">2. Elektrostatische Aufladung ein Thema?</div>
+                <div class="seg" data-q="statik">
+                  <button type="button" data-v="nein" aria-pressed="true">Nein</button>
+                  <button type="button" data-v="ja" aria-pressed="false">Ja</button>
+                </div>
+              </div>
+              <div class="bq">
+                <div class="bql">3. Papiere / Pappe <span>(mehrere möglich)</span></div>
+                <div class="chk-list" data-q="papier">
+                  <label><input type="checkbox" value="schwer"> Schwere Wellpappen</label>
+                  <label><input type="checkbox" value="glatt"> Glatte Oberflächen</label>
+                  <label><input type="checkbox" value="rau"> Raue Papiere</label>
+                </div>
+              </div>
+              <div class="bq">
+                <div class="bql">4. Semibeltless-System in der Zugpartie?</div>
+                <div class="seg" data-q="semi">
+                  <button type="button" data-v="nein" aria-pressed="true">Nein</button>
+                  <button type="button" data-v="ja" aria-pressed="false">Ja</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="result" id="brResult" aria-live="polite"></div>
+        </div>
+        <p class="foot">Die Empfehlung ist eine Orientierung auf Basis der Produktbeschreibungen in Broschüre und Flyer. Die endgültige Auslegung erfolgt in Abstimmung mit Mühlen Sohn.</p>
+      </div>
+    </section>
+
     <!-- ANLAGE: interaktive Wellpappenanlage -->
     <section class="block stage" id="w-anlage">
       <div class="wrap">
@@ -926,7 +1081,44 @@ td.num{white-space:nowrap}
   </main>
 </div>
 
-<div style="text-align:center;font-size:.7rem;color:#8a948f;padding:10px">App-Version 10 · 01.12.2026</div>
+<div style="text-align:center;font-size:.7rem;color:#8a948f;padding:10px">App-Version 11 · 02.12.2026</div>
+
+<!-- ============ BESUCHSBERICHT ============ -->
+<div class="rp-backdrop" id="rpBackdrop" hidden></div>
+<aside class="rp" id="rp" hidden aria-label="Besuchsbericht" role="dialog" aria-modal="true">
+  <div class="rp-head">
+    <h2>Besuchsbericht</h2>
+    <button type="button" class="rp-x" id="rpClose" aria-label="Schließen">✕</button>
+  </div>
+  <div class="rp-body">
+    <div class="rp-grid">
+      <label>Firma<input id="rpFirma" autocomplete="off"></label>
+      <label>Ansprechpartner<input id="rpPerson" autocomplete="off"></label>
+      <label>Werk / Ort<input id="rpOrt" autocomplete="off"></label>
+      <label>Datum<input id="rpDatum" type="date"></label>
+      <label>E-Mail Kunde<input id="rpMail" type="email" inputmode="email" autocomplete="off"></label>
+      <label>Branche
+        <select id="rpBranche"><option value="">–</option><option>FLUITEX® Fluidisiergewebe</option><option>Wellpappengurte</option><option>Beides</option></select>
+      </label>
+      <label>Besucht von<input id="rpVon" autocomplete="off"></label>
+      <label>Wiedervorlage<input id="rpWv" type="date"></label>
+    </div>
+    <h3>Ausgewählte Produkte &amp; Berechnungen <span id="rpCountTxt"></span></h3>
+    <div id="rpItems"></div>
+    <p class="rp-hint">Über die Schaltflächen <b>„+ Bericht“</b> bei Produkten, Rechner, Kalkulation und Gurt-Berater werden Einträge hier gesammelt.</p>
+    <label class="rp-full">Notizen / Situation beim Kunden<textarea id="rpNotiz" rows="4"></textarea></label>
+    <label class="rp-full">Nächste Schritte<textarea id="rpNext" rows="3"></textarea></label>
+    <p class="rp-hint">Alle Angaben werden nur auf diesem Gerät gespeichert.</p>
+  </div>
+  <div class="rp-foot">
+    <button type="button" class="btn" id="rpPdf">PDF / Drucken</button>
+    <button type="button" class="btn" id="rpEmail">Per E-Mail</button>
+    <button type="button" class="btn ghost" id="rpShare">Teilen / Kopieren</button>
+    <button type="button" class="btn ghost rp-new" id="rpNew">Neuer Bericht</button>
+  </div>
+</aside>
+<div id="rpPrint" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>/* three.js r159 – MIT License – https://threejs.org */
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -1474,6 +1666,186 @@ function init3D(){
   G3.apply(); resize(); placeCam(); renderer.render(scene,camera);
 }
 new IntersectionObserver((es,obs)=>{ if(es.some(e=>e.isIntersecting)){ obs.disconnect(); loadThree(init3D); } },{rootMargin:'400px'}).observe($('#w-3d'));
+
+/* ================= WELLPAPPE: Gurt-Berater ================= */
+// Begründungen ausschließlich aus Broschüre "Wellpappengurte" und Flyer "V-PER"
+const BR = (function(){
+  const st={pos:'ober',speed:'std',pappe:'mix',statik:'nein',semi:'nein',ziele:[],papier:[]};
+  const P = {
+    'AQUA PULL AE':{card:'p-AQUA-PULL-AE',g3:'AQUA PULL AE'},
+    'AQUA ULTRA AE':{card:'p-AQUA-ULTRA-AE',g3:'AQUA ULTRA AE'},
+    'AQUA RUN AE':{card:'p-AQUA-RUN-AE',g3:'AQUA RUN AE'},
+    'V-PER AE':{card:'w-vper',g3:'V-PER AE'},
+    'AQUA PULL S':{card:'p-AQUA-PULL-S',g3:'AQUA PULL S'},
+    'MAX PULL S':{card:'p-MAX-PULL-S',g3:'MAX PULL S'},
+    'MAX PULL ANTISTATIK':{card:'p-MAX-PULL-ANTISTATIK',g3:'MAX PULL ANTISTATIK'},
+  };
+  function score(){
+    const S={}; const add=(n,p,why)=>{ (S[n]=S[n]||{n,p:0,why:[]}); S[n].p+=p; if(why && !S[n].why.includes(why)) S[n].why.push(why); };
+    if(st.pos==='ober'){
+      add('AQUA PULL AE',2,'Universeller Einsatz als Obergurt'); add('AQUA ULTRA AE',1); add('AQUA RUN AE',1); add('V-PER AE',1,'Neue Obergurt-Generation für maximale Performance');
+      if(st.speed==='std'){ add('AQUA PULL AE',3,'Universelle Anwendung – passend für den Standardbetrieb'); }
+      if(st.speed==='hoch'){ add('AQUA ULTRA AE',2,'Speziell für Hochgeschwindigkeitsmaschinen'); add('AQUA RUN AE',2,'Eingesetzt zur Produktivitätssteigerung (höhere Geschwindigkeit möglich)'); add('V-PER AE',2,'Ermöglicht maximale Geschwindigkeit der Wellpappenanlage'); }
+      if(st.speed==='max'){ add('AQUA RUN AE',3,'Für höchste Produktionsgeschwindigkeiten'); add('V-PER AE',3,'Ermöglicht maximale Geschwindigkeit – selbst unter anspruchsvollen Bedingungen'); add('AQUA ULTRA AE',2,'Maximale Geschwindigkeit möglich'); }
+      if(st.pappe==='fein'){ add('AQUA ULTRA AE',3,'Besonders für Mikrofluten (Fein- und Feinstwelle) zu empfehlen'); add('AQUA RUN AE',1,'Auch für Fein- und Feinstwelle geeignet'); add('V-PER AE',1,'Zuverlässig bei allen Wellpappentypen'); }
+      if(st.pappe==='schwer'){ add('AQUA RUN AE',3,'Besonders empfehlenswert für schwere Pappe, Doppel- oder Dreifach-Welle'); add('V-PER AE',1,'Zuverlässig bei allen Wellpappentypen'); }
+      if(st.pappe==='mix'){ add('V-PER AE',2,'Zuverlässig bei allen Wellpappentypen'); add('AQUA PULL AE',1); add('AQUA RUN AE',1,'Für schwere Pappe und auch für Fein- und Feinstwelle geeignet'); }
+      if(st.ziele.includes('planlage')) add('V-PER AE',2,'Optimale Planlage und noch schnellere Trocknung (Regenreifen-Prinzip)');
+      if(st.ziele.includes('vibration')) add('V-PER AE',2,'V-Struktur reduziert spürbar Vibrationen – besonders ruhiger Lauf');
+      if(st.ziele.includes('feuchte')){ add('AQUA PULL AE',1,'Exzellentes Feuchtigkeitsmanagement und gleichmäßige Verklebung auch im Randbereich'); add('AQUA ULTRA AE',1,'Offene Webstruktur für Dampfdurchlässigkeit, auch bei hohen Geschwindigkeiten'); add('AQUA RUN AE',1,'Offene Webstruktur für Dampfdurchlässigkeit'); add('V-PER AE',1,'Leitet Feuchtigkeit gezielt zur Seite ab'); }
+      if(st.ziele.includes('rand')){ add('AQUA PULL AE',1,'Aramid-Hybrid-Rand: Hitze- bzw. Abriebbeständigkeit im Randbereich'); add('AQUA ULTRA AE',1,'Eingewebte Aramid-Ränder – höhere Temperatur- und Abriebbeständigkeit im Randbereich'); add('AQUA RUN AE',1,'Eingewebte Aramid-Ränder – höhere Temperatur- und Abriebbeständigkeit im Randbereich'); add('V-PER AE',1); }
+    } else {
+      add('AQUA PULL S',2,'Universelle Anwendung – passend für alle Belastungssysteme'); add('MAX PULL S',1,'Silikonbeschichtung: sicherer, rutschfreier Transport'); add('MAX PULL ANTISTATIK',0);
+      if(st.statik==='ja'){ add('MAX PULL ANTISTATIK',6,'Sichere Ableitung elektrostatischer Aufladung über die gesamte Lebensdauer'); add('MAX PULL ANTISTATIK',0,'Erhöhte Arbeitssicherheit – kein Funkenflug'); }
+      const pp=st.papier;
+      if(pp.length){ const w='Speziell für schwere Wellpappen und glatte Oberflächen sowie raue Papiere';
+        add('MAX PULL S',3,w); add('MAX PULL ANTISTATIK',1,'Silikonbeschichtung für hohe Papiermitnahme'); }
+      else add('AQUA PULL S',2,'Optimaler Transport der Wellpappe, lange Lebensdauer');
+      if(st.semi==='ja'){ add('MAX PULL S',2,'Auch für „Semibeltless-Systeme“ als Ober- und Untergurt in der Zugpartie'); add('MAX PULL ANTISTATIK',2,'Auch für „Semibeltless-Systeme“ einsetzbar'); }
+    }
+    return Object.values(S).sort((a,b)=>b.p-a.p);
+  }
+  let lastRes=[];
+  function render(){
+    document.querySelectorAll('#brForm [data-show]').forEach(d=>d.hidden = d.dataset.show!==st.pos);
+    const res=score(); lastRes=res; const top=res[0], alt=res.slice(1,3).filter(r=>r.p>0);
+    const max=top.p||1;
+    $('#brResult').innerHTML=`
+      <div class="head"><div class="lbl">Empfehlung · ${st.pos==='ober'?'Obergurt':'Untergurt'}</div><div class="type">${top.n}</div><div class="sub">Passt am besten zu Ihren Angaben</div></div>
+      <div class="body">
+        <h3>Warum?</h3>
+        <ul class="check">${top.why.map(w=>`<li>${w}</li>`).join('')}</ul>
+        <div class="br-acts"><button type="button" class="chip br-go" data-go="${P[top.n].card}">Produktbeschreibung →</button><button type="button" class="chip br-3d" data-g3="${P[top.n].g3}">In 3D ansehen →</button></div>
+        ${alt.length?`<h3 style="margin-top:18px">Alternativen</h3>${alt.map(a=>`<div class="br-alt"><div class="br-bar"><b>${a.n}</b><span><i style="width:${Math.round(a.p/max*100)}%"></i></span></div><small>${a.why.slice(0,2).join(' · ')||'—'}</small><button type="button" class="br-link" data-go="${P[a.n].card}">Details →</button></div>`).join('')}`:''}
+      </div>`;
+  }
+  $('#brForm').addEventListener('click',e=>{
+    const b=e.target.closest('.seg button'); if(!b) return;
+    const seg=b.parentElement; seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); st[seg.dataset.q]=b.dataset.v; render();
+  });
+  $('#brForm').addEventListener('change',e=>{
+    const list=e.target.closest('.chk-list'); if(!list) return;
+    st[list.dataset.q]=[...list.querySelectorAll('input:checked')].map(i=>i.value); render();
+  });
+  $('#brResult').addEventListener('click',e=>{
+    const g=e.target.closest('[data-g3]'); if(g){ const i=GTYPES.findIndex(t=>t.id===g.dataset.g3); if(i>=0) g3SelectType(i); goTo('w-3d'); return; }
+    const d=e.target.closest('[data-go]'); if(d) goTo(d.dataset.go);
+  });
+  function last(){
+    const top=lastRes[0], alt=lastRes.slice(1,3).filter(r=>r.p>0).map(r=>r.n);
+    const ang = st.pos==='ober'
+      ? [`Obergurt · Geschwindigkeit: ${{std:'Standard',hoch:'Hoch',max:'Maximal'}[st.speed]} · Pappe: ${{mix:'Gemischt',fein:'Fein-/Feinstwelle',schwer:'Schwer, Doppel-/Dreifachwelle'}[st.pappe]}`]
+      : [`Untergurt · Elektrostatik: ${st.statik} · Semibeltless: ${st.semi}${st.papier.length?' · Papiere: '+st.papier.join(', '):''}`];
+    if(st.pos==='ober' && st.ziele.length) ang.push('Ziele: '+st.ziele.map(z=>({planlage:'Planlage',vibration:'Ruhiger Lauf',feuchte:'Feuchtigkeitsmanagement',rand:'Randverschleiß'}[z])).join(', '));
+    return {cat:'Gurt-Berater',title:'Empfehlung: '+top.n,lines:[...ang,...top.why.slice(0,3),...(alt.length?['Alternativen: '+alt.join(', ')]:[])]};
+  }
+  render();
+  return {last};
+})();
+
+/* ================= BESUCHSBERICHT ================= */
+const RP = (function(){
+  const KEY='ms-bericht';
+  const F=['Firma','Person','Ort','Datum','Mail','Branche','Von','Wv','Notiz','Next'];
+  let st={items:[]};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'')||st; }catch(e){}
+  st.items=st.items||[];
+  const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} };
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const deDate=v=>{ if(!v) return ''; const [y,m,d]=v.split('-'); return d+'.'+m+'.'+y; };
+  function fill(){ F.forEach(f=>{ const el=$('#rp'+f); el.value = st[f]!=null ? st[f] : (f==='Datum'?today():''); }); renderItems(); }
+  F.forEach(f=>$('#rp'+f).addEventListener('input',e=>{ st[f]=e.target.value; save(); }));
+  function badge(){ const n=st.items.length; $('#rpBadge').textContent=n; $('#rpBadge').hidden=!n; $('#rpCountTxt').textContent=n?`(${n})`:''; }
+  function renderItems(){
+    $('#rpItems').innerHTML = st.items.length ? st.items.map((it,i)=>`
+      <div class="rp-item"><div><b>${esc(it.title)}</b><span class="rp-cat">${esc(it.cat||'')}</span>
+        <ul>${it.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
+        <button type="button" class="rp-del" data-del="${i}" aria-label="Eintrag entfernen">✕</button></div>`).join('')
+      : '<div class="rp-empty">Noch keine Einträge.</div>';
+    badge();
+  }
+  $('#rpItems').addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; st.items.splice(+b.dataset.del,1); save(); renderItems(); });
+  function add(item){ st.items.push(item); if(!st.Datum) st.Datum=today(); save(); renderItems(); toast(`„${item.title}“ zum Bericht hinzugefügt`); }
+  function open(){ fill(); $('#rp').hidden=false; $('#rpBackdrop').hidden=false; document.body.classList.add('rp-open'); }
+  function close(){ $('#rp').hidden=true; $('#rpBackdrop').hidden=true; document.body.classList.remove('rp-open'); }
+  $('#rpBtn').addEventListener('click',open); $('#rpClose').addEventListener('click',close); $('#rpBackdrop').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#rp').hidden) close(); });
+  $('#rpNew').addEventListener('click',()=>{ if(!confirm('Aktuellen Bericht verwerfen und neu beginnen?')) return; st={items:[]}; save(); fill(); });
+
+  function asText(){
+    const L=[];
+    L.push('BESUCHSBERICHT – Mühlen Sohn GmbH & Co. KG','');
+    [['Firma','Firma'],['Ansprechpartner','Person'],['Werk / Ort','Ort'],['Datum','Datum'],['E-Mail Kunde','Mail'],['Branche','Branche'],['Besucht von','Von'],['Wiedervorlage','Wv']]
+      .forEach(([l,f])=>{ let v=st[f]||''; if(f==='Datum'||f==='Wv') v=deDate(v); if(v) L.push(l+': '+v); });
+    if(st.items.length){ L.push('','PRODUKTE & BERECHNUNGEN'); st.items.forEach((it,i)=>{ L.push('',(i+1)+'. '+it.title+(it.cat?' ('+it.cat+')':'')); it.lines.forEach(l=>L.push('   - '+l)); }); }
+    if(st.Notiz) L.push('','NOTIZEN',st.Notiz);
+    if(st.Next) L.push('','NÄCHSTE SCHRITTE',st.Next);
+    return L.join('\n');
+  }
+  function asHtml(){
+    const row=(l,v)=>v?`<tr><th>${l}</th><td>${esc(v)}</td></tr>`:'';
+    return `<div class="pr-head"><div><div class="pr-brand">MÜHLEN SOHN</div><div class="pr-sub">GmbH &amp; Co. KG · Lindenstraße 16/1 · 89134 Blaustein · +49 7304 / 801-0 · info@muehlen-sohn.de</div></div><h1>Besuchsbericht</h1></div>
+      <table class="pr-meta">${row('Firma',st.Firma)}${row('Ansprechpartner',st.Person)}${row('Werk / Ort',st.Ort)}${row('Datum',deDate(st.Datum))}${row('E-Mail Kunde',st.Mail)}${row('Branche',st.Branche)}${row('Besucht von',st.Von)}${row('Wiedervorlage',deDate(st.Wv))}</table>
+      ${st.items.length?`<h2>Produkte &amp; Berechnungen</h2>${st.items.map((it,i)=>`<div class="pr-item"><h3>${i+1}. ${esc(it.title)}${it.cat?` <small>${esc(it.cat)}</small>`:''}</h3><ul>${it.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}`:''}
+      ${st.Notiz?`<h2>Notizen</h2><p class="pr-pre">${esc(st.Notiz)}</p>`:''}
+      ${st.Next?`<h2>Nächste Schritte</h2><p class="pr-pre">${esc(st.Next)}</p>`:''}
+      <p class="pr-foot">Erstellt mit dem Mühlen Sohn Produktberater · ${deDate(today())}. Empfehlungen und Berechnungen dienen der Orientierung; Toleranzen und technische Daten siehe Datenblätter.</p>`;
+  }
+  const subject=()=>'Besuchsbericht'+(st.Firma?' – '+st.Firma:'')+(st.Datum?' – '+deDate(st.Datum):'');
+  $('#rpPdf').addEventListener('click',()=>{
+    $('#rpPrint').innerHTML=asHtml(); document.body.classList.add('print-report');
+    const t=document.title; document.title=subject();
+    const done=()=>{ document.body.classList.remove('print-report'); document.title=t; window.removeEventListener('afterprint',done); };
+    window.addEventListener('afterprint',done); setTimeout(()=>window.print(),50);
+  });
+  $('#rpEmail').addEventListener('click',()=>{
+    let body=asText(); if(body.length>1800) body=body.slice(0,1800)+'\n…\n(gekürzt – vollständiger Bericht als PDF)';
+    location.href='mailto:'+encodeURIComponent(st.Mail||'')+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body);
+  });
+  $('#rpShare').addEventListener('click',async()=>{
+    const text=asText();
+    if(navigator.share){ try{ await navigator.share({title:subject(),text}); return; }catch(e){ if(e && e.name==='AbortError') return; } }
+    try{ await navigator.clipboard.writeText(text); toast('Bericht als Text kopiert'); }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('Bericht als Text kopiert');}catch(_){} ta.remove(); }
+  });
+  let tt; function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
+  renderItems();
+  return {add, open, toast};
+})();
+
+/* "+ Bericht"-Schaltflächen */
+const addBtnHtml = (key,label='+ Bericht') => `<button type="button" class="rp-add" data-rp="${key}">${label}</button>`;
+// Produktkarten FLUITEX®
+document.querySelectorAll('#prodCards .card').forEach((c,i)=>c.insertAdjacentHTML('beforeend',addBtnHtml('ftype:'+i)));
+// Produktkarten Wellpappe
+document.querySelectorAll('#beltCards .card').forEach((c,i)=>c.insertAdjacentHTML('beforeend',addBtnHtml('belt:'+i)));
+// Rechner, Kalkulation, Berater: Knopf nach jedem Neuaufbau anhängen
+[['#result','rechner','+ Ergebnis zum Bericht'],['#kResult','kalk','+ Kalkulation zum Bericht'],['#brResult','berater','+ Empfehlung zum Bericht']].forEach(([sel,key,label])=>{
+  const box=$(sel); if(!box) return;
+  const ensure=()=>{ const body=box.querySelector('.body'); if(body && !body.querySelector('.rp-add')) body.insertAdjacentHTML('beforeend','<div class="rp-addrow">'+addBtnHtml(key,label)+'</div>'); };
+  new MutationObserver(ensure).observe(box,{childList:true}); ensure();
+});
+const txt = el => el ? el.textContent.replace(/\s+/g,' ').trim() : '';
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.rp-add'); if(!b) return;
+  const [k,arg]=b.dataset.rp.split(':');
+  if(k==='ftype'){ const t=TYPES[+arg];
+    RP.add({cat:'FLUITEX®',title:'FLUITEX® '+t.id,lines:[fmt(t.rated)+' mm Wassersäule bei 400 m³/m²/h',t.thread,'Dicken: '+t.thick+(t.aramid?' · auch als AD / AN (4,5 mm)':'')]}); }
+  else if(k==='belt'){ const bl=BELTS[+arg];
+    RP.add({cat:'Wellpappengurt',title:bl.n,lines:[bl.pos+' · '+bl.cat,...bl.feat.slice(0,3)]}); }
+  else if(k==='rechner'){ const r=$('#result');
+    const lines=[...r.querySelectorAll('.kpi')].map(kp=>txt(kp.querySelector('span'))+': '+txt(kp.querySelector('b')));
+    lines.push('Empfohlener Typ: '+txt(r.querySelector('.type'))+' ('+txt(r.querySelector('.head .sub'))+')');
+    RP.add({cat:'Luftdurchlässigkeitsrechner',title:'Auslegung '+txt(r.querySelector('.type')),lines}); }
+  else if(k==='kalk'){ const r=$('#kResult');
+    const lines=[...r.querySelectorAll('.krow > table tr, .krow table tr')].filter((tr,i,a)=>a.indexOf(tr)===i && !tr.closest('details'))
+      .map(tr=>txt(tr.cells[0])+': '+txt(tr.cells[1]));
+    RP.add({cat:'Kalkulation',title:'Kalkulation '+txt(r.querySelector('.lbl')),lines}); }
+  else if(k==='berater'){ RP.add(BR.last()); }
+});
+
+
 
 
 
